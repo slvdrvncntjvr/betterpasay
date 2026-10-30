@@ -4,7 +4,7 @@ An independent, community-led public information portal for **Pasay City, Metro 
 
 **Status: Work in Progress.** The redesigned portal is implemented locally. No public deployment has been made.
 
-**Selected design:** `main` and `dev` use the official Pasay website’s rose, berry and eco-green palette. The earlier navy-and-yellow design remains available in Git history at [`5eee77d`](https://github.com/slvdrvncntjvr/betterpasay/commit/5eee77d). Use `dev` for ongoing work and `main` for the accepted version. See [the palette reference](docs/CITY-PALETTE.md).
+**Design branches:** `ui-1` preserves the current portal at `f5b3520`. `ui-2` explores a warmer, friendlier direction with locally hosted Nunito, a cream/berry/pastel palette, Pasay photo collages, task shortcuts and rounded service cards. See [the ui-2 design notes and BetterLGU references](docs/UI-2-DESIGN.md). `main` and `dev` retain their existing designs; [the city palette reference](docs/CITY-PALETTE.md) documents the earlier direction.
 
 | Field                            | Details                                                                                                                           |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -94,4 +94,4 @@ The `dist/` output is suitable for static hosting. Follow [deployment instructio
 
 ## License
 
-Original code, artwork and community summaries are under the [MIT License](LICENSE). Pasay photography is credited under CC BY-SA 4.0, PSA data under CC BY 4.0, and locally hosted Source Sans 3 and Source Serif 4 under the SIL Open Font License. Original documents remain on their publishers’ hosts. See [reuse notes](docs/RESEARCH.md#reuse-and-attribution), [Pasay source attribution](docs/PASAY-SOURCES.md), and the website’s About page for credits.
+Original code, artwork and community summaries are under the [MIT License](LICENSE). Pasay photography is credited under CC BY-SA 4.0, PSA data under CC BY 4.0, and locally hosted Nunito, Source Sans 3 and Source Serif 4 under the SIL Open Font License. Original documents remain on their publishers’ hosts. See [reuse notes](docs/RESEARCH.md#reuse-and-attribution), [Pasay source attribution](docs/PASAY-SOURCES.md), and the website’s About page for credits.
