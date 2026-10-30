@@ -81,3 +81,9 @@ Official sources were inspected through web browsing. Direct Python HTTP request
 - Focused axe checking caught a definition-list heading on the city page. The heading was moved outside the definition list and valid term/definition groups retained. The coordinator requested ownership of the final build/browser suite, so the final city markup correction awaits that unified rebuild and axe recheck.
 
 Files changed by this worker are limited to the six assigned new files. No global layout, stylesheet, homepage, service page, package or test file was modified. Remaining source gaps are full barangay zone/district mapping and local hall/contact details; these are explicitly labeled in the public directory rather than filled from unofficial or dated lists.
+
+## Follow-up coverage audit — 29 October 2026
+
+Rechecked the [city profile](https://pasay.gov.ph/ating-lungsod/city-profile/), [maps page](https://pasay.gov.ph/ating-lungsod/maps/) and [internal department directory](https://pasay.gov.ph/pamahalaan/department-directory-2/) against the existing city/government content. Retained the census-year distinction and did not import undated facility counts or transport-operation claims from the profile. Map headings establish political, hazard and risk collections, but do not justify parcel-level hazard ratings or a complete barangay-to-zone mapping.
+
+Added City Administrator (room 204, local 1233), City Legal (205, 1243) and City Planning and Development (211, 1275), directly from the internal directory. The government page identifies the addition date separately from the earlier overall review; no phone connection was tested. Existing officials and population data were not relabeled as freshly verified, and no claims of an exhaustive city archive or charter review were added.

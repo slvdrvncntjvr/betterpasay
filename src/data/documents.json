@@ -11,7 +11,7 @@
   {
     "id": "birth-certificate-guide",
     "title": "Birth, marriage & death certificate copies",
-    "description": "Request a certified copy of a birth record registered in Pasay. This guide covers the local civil registry copy; check the receiving agency’s required document format.",
+    "description": "Request certified copies of birth, marriage or death records registered in Pasay. These are local civil registry copies; check the receiving agency’s required document format.",
     "category": "service-guides",
     "sourceId": "charter-birth-certificate",
     "serviceId": "birth-certificate",
@@ -237,5 +237,24 @@
     "sourceId": "goods-bid-form",
     "edition": "Edition not stated",
     "pages": "Procurement template"
+  },
+  {
+    "id": "senior-replacement-guide",
+    "title": "Lost senior citizen ID & booklet",
+    "description": "Replacement checklist for principals and representatives. See pages 2–3 of the OSCA guide.",
+    "category": "service-guides",
+    "sourceId": "senior",
+    "serviceId": "senior-id-replacement",
+    "edition": "Publication date not stated",
+    "pages": "4-page guide · replacement on pages 2–3"
+  },
+  {
+    "id": "appropriations-september-2026",
+    "title": "Appropriations, allotments, obligations & balances",
+    "description": "City statement as of 30 September 2026, listed under SARO in the budget index. Numerical tables have not been analyzed.",
+    "category": "reports",
+    "sourceId": "appropriations-september-2026",
+    "edition": "Reporting period: September 2026",
+    "pages": "4-page PDF"
   }
 ]

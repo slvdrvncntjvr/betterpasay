@@ -19,15 +19,15 @@ Better Pasay is not an official Pasay City government website. It does not claim
 ## What works
 
 - A redesigned interface with locally hosted typography, licensed Pasay photographs, service search and task shortcuts in the city’s rose, berry and eco-green colors.
-- Twenty-one sourced service entries, including civil registry records, PWD and solo-parent IDs, health certificates and medical assistance.
+- Twenty-two sourced service entries, including civil registry records, PWD and solo-parent IDs, health certificates and medical assistance.
 - Detailed guides with selected charter-backed requirements and steps; fees, timings and source editions are included where verified.
-- A searchable library of 25 official guides, forms, charter sections and public-record collections.
+- A searchable library of 27 official guides, forms, charter sections and public-record collections.
 - City history, geography, landmarks and statistics with explicit census years.
 - A searchable directory of all 201 barangays with official PSA codes and 2024 census populations.
 - Government leadership, council and office information, plus source-linked emergency and city contacts.
 - Search in titles, offices, summaries and English/Filipino aliases; category filters and shareable URLs.
 - Static service details with original sources, review scope, dates and correction links.
-- Eight transparency resources covering budgets, disclosure, procurement, legislation and service standards.
+- Nine transparency resources covering budgets, disclosure, procurement, legislation and service standards.
 - An About page identifying the maintainer, content standards and contribution process.
 - Keyboard support, a skip link, accessible disclosures, empty/error states, a 404 page and a directory usable without JavaScript.
 
@@ -54,6 +54,8 @@ npm run preview
 ```
 
 Stop a dev server on port 4321 first, or pass `-- --port 4323`. Browser tests use port 4322.
+
+See [the dev audit and peer comparison](docs/DEV-AUDIT.md) for the 29 October review, implemented improvements and remaining coverage gaps.
 
 ## Validation
 
@@ -92,4 +94,4 @@ The `dist/` output is suitable for static hosting. Follow [deployment instructio
 
 ## License
 
-Original code, artwork and community summaries are under the [MIT License](LICENSE). Pasay photography is credited under CC BY-SA 4.0, PSA data under CC BY 4.0, and locally hosted Manrope under the SIL Open Font License. Original documents remain on their publishers’ hosts. See [reuse notes](docs/RESEARCH.md#reuse-and-attribution), [Pasay source attribution](docs/PASAY-SOURCES.md), and the website’s About page for credits.
+Original code, artwork and community summaries are under the [MIT License](LICENSE). Pasay photography is credited under CC BY-SA 4.0, PSA data under CC BY 4.0, and locally hosted Source Sans 3 and Source Serif 4 under the SIL Open Font License. Original documents remain on their publishers’ hosts. See [reuse notes](docs/RESEARCH.md#reuse-and-attribution), [Pasay source attribution](docs/PASAY-SOURCES.md), and the website’s About page for credits.

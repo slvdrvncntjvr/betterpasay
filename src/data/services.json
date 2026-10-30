@@ -8,7 +8,18 @@
     "office": "Office of the Senior Citizen’s Affairs (OSCA)",
     "sourceId": "senior",
     "keywords": ["osca", "senior", "elderly", "identification", "booklet"],
-    "action": "Read the official guide"
+    "action": "Read the official guide",
+    "scope": "For Pasay residents aged 60 and above. This summary covers the new-principal checklist; the guide has separate over-60, OFW, representative and replacement cases.",
+    "requirements": [
+      "Completed OSCA application (1 original).",
+      "Updated voter registration record and barangay inhabitant record (1 photocopy each).",
+      "Three recent 1×1 colored photos (originals).",
+      "Birth certificate (1 photocopy); consult the guide’s government-ID branch for discrepancies."
+    ],
+    "steps": [
+      "Submit the application and documents at OSCA for assessment.",
+      "Wait for processing, then claim the ID and purchase booklet."
+    ]
   },
   {
     "id": "community-tax",
@@ -99,7 +110,16 @@
       "tax",
       "lupa"
     ],
-    "action": "Read the official guide"
+    "action": "Read the official guide",
+    "scope": "The published checklist covers property owners and representatives. Confirm your current assessment with the Real Property Tax Division.",
+    "requirements": [
+      "Latest real property tax declaration from the City Assessor (1 photocopy).",
+      "Latest real property tax payment / official receipt (1 photocopy)."
+    ],
+    "steps": [
+      "Submit the documents to the Treasurer’s RPT Division for verification and a tax bill.",
+      "Present the bill at the assigned payment counter, pay the assessed amount and collect the official receipt."
+    ]
   },
   {
     "id": "cremation-services",
@@ -110,7 +130,18 @@
     "office": "Pasay Public Cemetery & Crematorium",
     "sourceId": "cremation",
     "keywords": ["burial", "cremation", "kremasyon", "cemetery", "funeral"],
-    "action": "Read the official guide"
+    "action": "Read the official guide",
+    "scope": "The city guide covers residents and nonresidents. Charges depend on the case; arrange the approved schedule with the crematorium.",
+    "requirements": [
+      "Cremation schedule request form from the crematorium (1 original).",
+      "Death certificate from the Local Civil Registry Office (1 photocopy).",
+      "Cremation permit from the City Health Office (1 original)."
+    ],
+    "steps": [
+      "Submit the completed schedule form and requirements to the crematorium for an order of payment.",
+      "Pay at the assigned Treasurer’s teller and present the receipt for schedule approval.",
+      "Collect and present the approved schedule for cremation; claim the cremation certificate afterward."
+    ]
   },
   {
     "id": "job-openings",
@@ -496,5 +527,26 @@
     "edition": "2026 Citizen’s Charter",
     "pages": "313–315",
     "scope": "The 2026 charter has separate burial and medical checklists in this section. This page summarizes medical assistance only; the currently applicable assistance amount, release availability and complete timing/fee position are not verified here."
+  },
+  {
+    "id": "senior-id-replacement",
+    "title": "Replace a lost senior citizen ID & booklet",
+    "filipino": "Kapalit ng nawalang senior ID",
+    "category": "family",
+    "description": "Find the replacement checklist in the city’s OSCA guide.",
+    "office": "Office of the Senior Citizen’s Affairs (OSCA)",
+    "sourceId": "senior",
+    "keywords": ["lost", "replacement", "nawala", "senior", "osca", "booklet"],
+    "action": "Read the official replacement checklist",
+    "scope": "Use the replacement section on pages 2–3, not the new-application checklist.",
+    "requirements": [
+      "Affidavit of loss (1 original).",
+      "Recent 1×1 colored photo (1 original).",
+      "For a representative: authorization letter (1 original)."
+    ],
+    "steps": [
+      "Submit the replacement documents to OSCA for assessment.",
+      "Wait for processing and claim the replacement ID and booklet."
+    ]
   }
 ]

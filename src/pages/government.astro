@@ -23,7 +23,7 @@ const sourceKeys = [
 >
   <PageIntro
     eyebrow="Government"
-    title="Know who to turn to."
+    title="Government and offices"
     description="Meet the city’s elected leaders and find the office that handles your concern. Each listing leads back to the official city directory."
   />
   <div class="container government-content">
@@ -40,7 +40,7 @@ const sourceKeys = [
     </nav>
     <section id="leadership" class="content-section">
       <p class="eyebrow">Public leadership</p>
-      <h2>Your city representatives.</h2>
+      <h2>City representatives</h2>
       <p class="section-description">
         Names, rooms and extensions below were checked against each office’s own
         city government page. Office locations are in Pasay City Hall.
@@ -85,7 +85,7 @@ const sourceKeys = [
     </section>
     <section id="council" class="content-section">
       <p class="eyebrow">Sangguniang Panlungsod</p>
-      <h2>The city council.</h2>
+      <h2>City council</h2>
       <p class="section-description">
         The city directory groups councilors into two local districts and lists
         ex officio members separately. These local council districts are
@@ -110,7 +110,7 @@ const sourceKeys = [
     </section>
     <section id="offices" class="content-section">
       <p class="eyebrow">Start with the right office</p>
-      <h2>What do you need help with?</h2>
+      <h2>City offices</h2>
       <p class="section-description">
         These room numbers and extensions are published in the city’s internal
         department directory. Dial the City Hall trunkline and ask for the
@@ -153,7 +153,9 @@ const sourceKeys = [
           Pasay City internal department directory ↗
         </a>
         . PIO’s contact page also lists extension 1285; the department directory
-        lists 1284.
+        lists 1284. Administrator, Legal and Planning office entries were added
+        from this directory on 29 October 2026. Telephone connections have not
+        been tested.
       </p>
       <div class="directory-links">
         <a href={sources.internal.url}>
@@ -217,7 +219,7 @@ const sourceKeys = [
   .review,
   .source-line,
   .directory-note {
-    font-size: 0.79rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .page-links {
@@ -225,7 +227,7 @@ const sourceKeys = [
     flex-wrap: wrap;
     gap: 14px 28px;
     padding: 12px 0 25px;
-    font-size: 0.87rem;
+    font-size: 0.875rem;
   }
   .content-section {
     padding: 35px 0 50px;
@@ -234,9 +236,9 @@ const sourceKeys = [
   .content-section h2,
   .help-box h2,
   .sources h2 {
-    font-family: var(--sans);
-    font-weight: 750;
-    letter-spacing: -0.04em;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
   .eyebrow {
     color: #6d6266;
@@ -258,7 +260,7 @@ const sourceKeys = [
     background: #fff;
     border: 1px solid #eadde3;
     border-top: 4px solid #cf3f73;
-    border-radius: 7px;
+    border-radius: 3px;
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -277,11 +279,11 @@ const sourceKeys = [
   }
   .leader-grid article > p:not(.eyebrow) {
     color: #6d6266;
-    font-size: 0.87rem;
+    font-size: 0.875rem;
   }
   .leader-grid dl {
     width: 100%;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     margin-block: auto 24px;
     padding-top: 10px;
   }
@@ -297,7 +299,7 @@ const sourceKeys = [
     font-weight: 700;
   }
   .leader-grid .text-link {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
   .directory-note {
     margin-top: 20px;
@@ -311,7 +313,7 @@ const sourceKeys = [
   .council-grid article {
     padding: 24px;
     background: #fdf7fa;
-    border-radius: 7px;
+    border-radius: 3px;
   }
   .council-grid h3 {
     border-bottom: 3px solid #cf3f73;
@@ -324,14 +326,14 @@ const sourceKeys = [
   }
   .council-grid li {
     padding: 8px 0;
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     line-height: 1.6;
   }
   .table-scroll {
     overflow-x: auto;
     margin-top: 25px;
     border: 1px solid #eadde3;
-    border-radius: 7px;
+    border-radius: 3px;
   }
   table {
     width: 100%;
@@ -343,7 +345,7 @@ const sourceKeys = [
     text-align: left;
     padding: 16px 22px;
     background: #faecf1;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
   thead {
     background: #290d17;
@@ -353,7 +355,7 @@ const sourceKeys = [
   td {
     padding: 18px 22px;
     border-bottom: 1px solid #eadde3;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
   tbody th {
     font-weight: 400;
@@ -364,7 +366,7 @@ const sourceKeys = [
   }
   tbody th span {
     display: block;
-    font-size: 0.76rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-top: 4px;
   }
@@ -385,7 +387,7 @@ const sourceKeys = [
     padding: 22px;
     background: #fdf7fa;
     border: 1px solid #eadde3;
-    border-radius: 7px;
+    border-radius: 3px;
     text-decoration: none;
   }
   .directory-links > a > span {
@@ -393,11 +395,11 @@ const sourceKeys = [
   }
   .directory-links strong {
     display: block;
-    font-size: 0.87rem;
+    font-size: 0.875rem;
   }
   .directory-links small {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .help-box {
@@ -407,14 +409,14 @@ const sourceKeys = [
     gap: 30px;
     padding: 30px;
     background: #ebf7ef;
-    border-radius: 7px;
+    border-radius: 3px;
     margin-bottom: 45px;
   }
   .help-box h2 {
     font-size: 1.7rem;
   }
   .help-box p {
-    font-size: 0.87rem;
+    font-size: 0.875rem;
     max-width: 660px;
     margin: 0;
   }
@@ -424,7 +426,7 @@ const sourceKeys = [
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .sources h2 {
@@ -439,7 +441,7 @@ const sourceKeys = [
   }
   .sources a span {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
   @media (max-width: 850px) {

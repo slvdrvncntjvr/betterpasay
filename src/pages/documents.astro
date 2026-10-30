@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Icon from '../components/Icon.astro';
 import documents from '../data/documents.json';
-import { sourceFor, formatDate } from '../lib/content';
+import { sourceFor, formatDate, services } from '../lib/content';
 const collections = [
   { id: 'all', title: 'All documents' },
   { id: 'charters', title: 'Citizen’s Charter' },
@@ -21,18 +21,18 @@ const collections = [
   <div class="document-library">
     <PageIntro
       eyebrow="Document library"
-      title="The paperwork, in one place."
-      description="Official guides, forms and public records. Find what you need, see where it came from, and open the original."
+      title="Documents and forms"
+      description="Official Pasay service guides, procurement forms and public records, with links to the original documents."
     />
     <section class="container library-body" aria-labelledby="library-heading">
       <div class="library-overview">
         <div>
-          <p class="eyebrow">A clearer starting point</p>
-          <h2 id="library-heading">Find your next document.</h2>
+          <h2 id="library-heading" class="sr-only">
+            Browse documents
+          </h2>
           <p>
-            Looking for a birth, marriage or death certificate? Start with the
-            civil registry guide below. The city issues the record after your
-            request; these links explain how to apply.
+            Looking for a certificate or ID? Start with a service guide below.
+            These explain how to apply; they are not blank application forms.
           </p>
         </div>
         <a class="charter-feature" href={sourceFor('charter').url}>
@@ -56,7 +56,6 @@ const collections = [
             placeholder="Try birth certificate, PWD, or budget…"
             autocomplete="off"
           />
-          <kbd aria-hidden="true">Search</kbd>
         </div>
         <div
           class="collection-filters"
@@ -87,13 +86,26 @@ const collections = [
         </p>
         <span>Original sources · No account needed here</span>
       </div>
+      <p id="document-search-error" role="alert" hidden>
+        Search could not start. All documents are available below.
+      </p>
       <div class="document-grid">
         {documents.map((document) => {
           const source = sourceFor(document.sourceId);
           const serviceId =
             'serviceId' in document ? document.serviceId : undefined;
+          const service = services.find((item) => item.id === serviceId);
+          const kind =
+            source.format === 'Web page'
+              ? 'Source collection'
+              : document.category === 'forms'
+                ? 'Blank procurement template'
+                : document.category === 'service-guides'
+                  ? 'Instructions · not a blank form'
+                  : 'Official publication';
           return (
             <article
+              id={document.id}
               class="document-card"
               data-document-card
               data-category={document.category}
@@ -103,6 +115,9 @@ const collections = [
                 document.edition,
                 source.publisher,
                 source.title,
+                service?.office,
+                service?.filipino,
+                ...(service?.keywords ?? []),
                 collections.find(
                   (collection) => collection.id === document.category,
                 )?.title,
@@ -130,6 +145,8 @@ const collections = [
               </p>
               <h3>{document.title}</h3>
               <p class="document-description">{document.description}</p>
+              <p class="document-kind">{kind}</p>
+              {service && <p class="document-office">{service.office}</p>}
               <div class="document-meta">
                 <span>{document.edition}</span>
                 <span>{document.pages}</span>
@@ -162,8 +179,12 @@ const collections = [
               <details class="document-review">
                 <summary>Source & review notes</summary>
                 <p>
+                  <strong>Original title:</strong> {source.title}
+                </p>
+                <p>
                   {source.publisher}. {source.note}
                 </p>
+                <a href={`#${document.id}`}>Link to this entry</a>
                 {document.sourceId === 'laws' && (
                   <a href="https://pasay.gov.ph/transparency/">
                     City page linking this collection ↗
@@ -232,40 +253,67 @@ const collections = [
   ];
   const count = document.querySelector<HTMLElement>('#document-result-count');
   const empty = document.querySelector<HTMLElement>('#document-empty');
-  let collection = 'all';
-  const update = () => {
-    let visible = 0;
-    for (const card of cards) {
-      const show =
-        (collection === 'all' || card.dataset.category === collection) &&
-        matches(card.dataset.search ?? '', input?.value ?? '');
-      card.hidden = !show;
-      if (show) visible++;
-    }
+  try {
+    let collection = 'all';
+    const update = (save = true) => {
+      let visible = 0;
+      for (const card of cards) {
+        const show =
+          (collection === 'all' || card.dataset.category === collection) &&
+          matches(card.dataset.search ?? '', input?.value ?? '');
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      for (const button of buttons)
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.collection === collection),
+        );
+      if (count)
+        count.textContent = `${visible} ${visible === 1 ? 'document or source collection' : 'documents & source collections'}`;
+      if (empty) empty.hidden = visible > 0;
+      if (!save) return;
+      const url = new URL(window.location.href);
+      if (input?.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      if (collection !== 'all') url.searchParams.set('collection', collection);
+      else url.searchParams.delete('collection');
+      window.history.replaceState(null, '', url);
+    };
+    const readUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      collection = buttons.some(
+        (button) => button.dataset.collection === params.get('collection'),
+      )
+        ? params.get('collection')!
+        : 'all';
+      if (input) input.value = (params.get('q') ?? '').slice(0, 160);
+      update(false);
+    };
+    input?.addEventListener('input', () => update());
     for (const button of buttons)
-      button.setAttribute(
-        'aria-pressed',
-        String(button.dataset.collection === collection),
-      );
-    if (count)
-      count.textContent = `${visible} ${visible === 1 ? 'document or source collection' : 'documents & source collections'}`;
-    if (empty) empty.hidden = visible > 0;
-  };
-  input?.addEventListener('input', update);
-  for (const button of buttons)
-    button.addEventListener('click', () => {
-      collection = button.dataset.collection ?? 'all';
-      update();
-    });
-  document
-    .querySelector('#clear-document-search')
-    ?.addEventListener('click', () => {
-      collection = 'all';
-      if (input) input.value = '';
-      update();
-      input?.focus();
-    });
-  if (controls) controls.hidden = false;
+      button.addEventListener('click', () => {
+        collection = button.dataset.collection ?? 'all';
+        update();
+      });
+    document
+      .querySelector('#clear-document-search')
+      ?.addEventListener('click', () => {
+        collection = 'all';
+        if (input) input.value = '';
+        update();
+        input?.focus();
+      });
+    window.addEventListener('popstate', readUrl);
+    readUrl();
+    if (controls) controls.hidden = false;
+  } catch {
+    for (const card of cards) card.hidden = false;
+    if (controls) controls.hidden = true;
+    if (empty) empty.hidden = true;
+    const error = document.querySelector<HTMLElement>('#document-search-error');
+    if (error) error.hidden = false;
+  }
 </script>
 
 <style>
@@ -275,16 +323,16 @@ const collections = [
   }
   .document-library :global(h1),
   .document-library :global(h2) {
-    font-family: var(--sans);
-    font-weight: 700;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
   .library-body {
     padding-bottom: 80px;
   }
   .library-overview {
-    border-top: 1px solid #eadde3;
     border-bottom: 1px solid #eadde3;
-    padding: 32px 0;
+    padding: 0 0 24px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 48px;
@@ -307,15 +355,15 @@ const collections = [
     display: flex;
     gap: 20px;
     align-items: center;
-    border-radius: 12px;
-    padding: 28px;
-    color: #fff;
-    background: #43172a;
+    border-radius: 3px;
+    padding: 18px 22px;
+    color: #43172a;
+    background: #f8f4f5;
     text-decoration: none;
-    border-left: 5px solid #f3adc9;
+    border-left: 2px solid #a92c59;
   }
   .charter-feature:hover {
-    color: #f3adc9;
+    color: #a92c59;
   }
   .charter-feature > span {
     flex: 1;
@@ -325,8 +373,8 @@ const collections = [
     display: block;
   }
   .charter-feature small {
-    font-size: 0.78rem;
-    color: #ecdce2;
+    font-size: 0.875rem;
+    color: #6d6266;
     display: block;
     margin-top: 6px;
   }
@@ -337,7 +385,7 @@ const collections = [
     display: block;
     margin-bottom: 10px;
     font-weight: 700;
-    font-size: 0.83rem;
+    font-size: 0.875rem;
   }
   .document-search {
     display: flex;
@@ -346,7 +394,7 @@ const collections = [
     border: 1px solid #dbbdc8;
     padding: 0 20px;
     background: #fbf8f9;
-    border-radius: 10px;
+    border-radius: 3px;
   }
   .document-search:focus-within {
     outline: 3px solid #a52b58;
@@ -385,10 +433,10 @@ const collections = [
     min-height: 43px;
     padding: 9px 14px;
     border: 1px solid #e9d6dd;
-    border-radius: 7px;
+    border-radius: 3px;
     background: #fff;
     color: #704455;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     font-weight: 600;
   }
   .collection-filters button[aria-pressed='true'] {
@@ -397,7 +445,7 @@ const collections = [
     border-color: #43172a;
   }
   .collection-filters button span {
-    font-size: 0.66rem;
+    font-size: 0.875rem;
     background: #f6eef1;
     color: #704455;
     padding: 1px 6px;
@@ -413,7 +461,7 @@ const collections = [
     gap: 20px;
     border-top: 1px solid #eadde3;
     padding: 20px 0;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .library-results-bar p {
@@ -421,7 +469,7 @@ const collections = [
     font-weight: 600;
   }
   .library-results-bar > span {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
   }
   .document-grid {
     display: grid;
@@ -430,7 +478,7 @@ const collections = [
   }
   .document-card {
     border: 1px solid #eadde3;
-    border-radius: 12px;
+    border-radius: 3px;
     padding: 25px;
     display: flex;
     flex-direction: column;
@@ -451,21 +499,21 @@ const collections = [
     place-items: center;
     width: 48px;
     height: 48px;
-    border-radius: 10px;
+    border-radius: 3px;
     background: #f7f0f3;
     color: #5f293c;
   }
   .file-label {
-    font-size: 0.65rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     padding: 4px 9px;
     border: 1px solid #eadde3;
-    border-radius: 5px;
+    border-radius: 3px;
   }
   .document-collection {
     color: #6d6266;
-    font-size: 0.67rem;
+    font-size: 0.875rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -479,16 +527,31 @@ const collections = [
   }
   .document-description {
     color: #6d6266;
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     line-height: 1.7;
     margin-bottom: 17px;
+  }
+  .document-kind {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #5f293c;
+    margin-bottom: 8px;
+  }
+  .document-office {
+    font-size: 0.875rem;
+    color: #6d6266;
+  }
+  .document-card:target {
+    outline: 3px solid #a52b58;
+    outline-offset: 4px;
+    scroll-margin-top: 110px;
   }
   .document-meta {
     display: flex;
     flex-direction: column;
     gap: 2px;
     color: #6d6266;
-    font-size: 0.71rem;
+    font-size: 0.875rem;
     margin-top: auto;
     padding-top: 6px;
   }
@@ -499,18 +562,18 @@ const collections = [
     margin: 16px 0 12px;
   }
   .document-dates dt {
-    font-size: 0.64rem;
+    font-size: 0.875rem;
     text-transform: uppercase;
     color: #6d6266;
     letter-spacing: 0.06em;
   }
   .document-dates dd {
     margin: 2px 0 0;
-    font-size: 0.7rem;
+    font-size: 0.875rem;
     color: #704455;
   }
   .document-review {
-    font-size: 0.72rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-bottom: 19px;
   }
@@ -534,7 +597,7 @@ const collections = [
     justify-content: space-between;
     gap: 10px;
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   .source-action {
@@ -552,7 +615,7 @@ const collections = [
     text-align: center;
     padding: 60px 20px;
     background: #fcf4f7;
-    border-radius: 12px;
+    border-radius: 3px;
   }
   .library-empty h3 {
     margin-top: 16px;
@@ -562,12 +625,12 @@ const collections = [
     margin: 18px auto;
     padding: 12px 20px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 3px;
     background: #43172a;
     color: #fff;
   }
   .library-empty a {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
   .library-note {
     display: flex;
@@ -576,14 +639,14 @@ const collections = [
     margin-top: 40px;
     background: #ebf7ef;
     border: 1px solid #cfe7d7;
-    border-radius: 12px;
+    border-radius: 3px;
   }
   .library-note h2 {
     font-size: 1.15rem;
     margin-bottom: 10px;
   }
   .library-note p {
-    font-size: 0.86rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-bottom: 12px;
   }
@@ -591,7 +654,7 @@ const collections = [
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
   @media (max-width: 1000px) {

@@ -24,6 +24,8 @@ for (const path of [
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();
+    const menu = page.getByRole('button', { name: /Menu/ });
+    if (await menu.isVisible()) await menu.click();
     await expect(
       page.getByRole('navigation', { name: 'Main navigation' }),
     ).toBeVisible();
@@ -206,6 +208,10 @@ test('document search intersects collections and links to original files', async
   for (const href of await page
     .locator('[data-document-card]:visible a')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')))) {
+    if (href?.startsWith('#')) {
+      await expect(page.locator(href)).toHaveCount(1);
+      continue;
+    }
     expect(href).toMatch(
       /^(https:\/\/(?:www\.)?(?:pasay.gov.ph|pasaycitysecretariat.com)\/|\/services\/)/,
     );
@@ -221,4 +227,103 @@ test('new service guides explain requirements and disclose their charter edition
     page.getByRole('heading', { name: 'What to bring' }),
   ).toBeVisible();
   await expect(page.locator('main a[href*="#page=167"]').first()).toBeVisible();
+});
+
+test('document search survives reload and rejects unknown collections', async ({
+  page,
+}) => {
+  await page.goto('/documents/?q=senior&collection=service-guides');
+  const search = page.getByRole('searchbox', { name: 'Search the library' });
+  await expect(search).toHaveValue('senior');
+  await expect(
+    page.locator('[data-collection="service-guides"]'),
+  ).toHaveAttribute('aria-pressed', 'true');
+  expect(
+    await page.locator('[data-document-card]:visible').count(),
+  ).toBeGreaterThan(0);
+  await page.reload();
+  await expect(search).toHaveValue('senior');
+  await page.goto('/documents/?collection=unknown');
+  await expect(page.locator('[data-collection="all"]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(page.locator('[data-document-card]:visible')).toHaveCount(
+    documents.length,
+  );
+  await page.evaluate(() => {
+    history.pushState(
+      null,
+      '',
+      '/documents/?q=senior&collection=service-guides',
+    );
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(search).toHaveValue('senior');
+  await page.goBack();
+  await expect(search).toHaveValue('');
+  await expect(page.locator('[data-document-card]:visible')).toHaveCount(
+    documents.length,
+  );
+});
+
+test('document search failure leaves the complete library available', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.URLSearchParams = class {
+      constructor() {
+        throw new Error('Simulated initialization failure');
+      }
+    } as unknown as typeof URLSearchParams;
+  });
+  await page.goto('/documents/');
+  await expect(page.getByRole('alert')).toContainText(
+    'All documents are available',
+  );
+  await expect(page.locator('[data-document-card]:visible')).toHaveCount(
+    documents.length,
+  );
+  await expect(page.locator('[data-library-controls]')).toBeHidden();
+});
+
+test('mobile menu supports Escape and retains a named hotline link', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Mobile navigation behavior');
+  await page.goto('/');
+  const menu = page.getByRole('button', { name: /Menu/ });
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.header-hotline')).toHaveAccessibleName(
+    /Hotlines|help/i,
+  );
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Documents', exact: true })
+    .focus();
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(menu).toBeFocused();
+});
+
+test('document library and navigation remain available without JavaScript', async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4322/documents/');
+  await expect(
+    page.getByRole('navigation', { name: 'Main navigation' }),
+  ).toBeVisible();
+  await expect(page.locator('[data-document-card]:visible')).toHaveCount(
+    documents.length,
+  );
+  await expect(page.locator('[data-library-controls]')).toBeHidden();
+  await context.close();
 });

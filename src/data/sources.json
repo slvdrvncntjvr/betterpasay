@@ -6,7 +6,7 @@
     "url": "https://pasay.gov.ph/wp-content/uploads/2026/02/pasay-city-external-service-application-senior-citizens-card.pdf",
     "format": "PDF",
     "publishedAt": null,
-    "checkedAt": "2026-10-28",
+    "checkedAt": "2026-10-29",
     "verification": "reviewed",
     "note": "Four-page service guide reviewed. Publication date is not stated; the upload folder is not treated as a publication date."
   },
@@ -50,7 +50,7 @@
     "url": "https://pasay.gov.ph/wp-content/uploads/2026/02/pasay-city-external-service-payment-of-real-property-taxes.pdf",
     "format": "PDF",
     "publishedAt": null,
-    "checkedAt": "2026-10-28",
+    "checkedAt": "2026-10-29",
     "verification": "reviewed",
     "note": "Four-page service guide reviewed. Tax computations, discounts and deadlines are not restated; confirm current assessment with the city."
   },
@@ -61,7 +61,7 @@
     "url": "https://pasay.gov.ph/wp-content/uploads/2026/02/pasay-city-external-service-availing-cremation-service.pdf",
     "format": "PDF",
     "publishedAt": null,
-    "checkedAt": "2026-10-28",
+    "checkedAt": "2026-10-29",
     "verification": "reviewed",
     "note": "Six-page service guide reviewed. Charges vary by circumstances; confirm the applicable schedule with the office."
   },
@@ -383,5 +383,16 @@
     "checkedAt": "2026-10-28",
     "verification": "reviewed",
     "note": "Linked by the official Downloadable Forms index; PDF title and instructions reviewed. Publication date is not stated. Procurement template only; this does not establish an open bid or deadline."
+  },
+  {
+    "id": "appropriations-september-2026",
+    "title": "Statement of Appropriations, Allotments, Obligations and Balances",
+    "publisher": "Pasay City Government",
+    "url": "https://pasay.gov.ph/wp-content/uploads/2026/10/SARO-OCT-12.pdf",
+    "format": "PDF",
+    "publishedAt": "2026-10-12",
+    "checkedAt": "2026-10-29",
+    "verification": "linked",
+    "note": "Budget index title, reporting period and posting date checked; four-page PDF opens but exposes no text in the reader. Financial tables were not transcribed or analyzed. The index groups this statement under SARO."
   }
 ]

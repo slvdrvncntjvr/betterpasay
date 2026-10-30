@@ -344,6 +344,24 @@
       "purpose": "City information and general inquiries",
       "room": "214",
       "extension": "1284"
+    },
+    {
+      "name": "City Administrator’s Office",
+      "purpose": "Mayor’s clearance and administrative inquiries",
+      "room": "204",
+      "extension": "1233"
+    },
+    {
+      "name": "City Legal Office",
+      "purpose": "City legal office inquiries",
+      "room": "205",
+      "extension": "1243"
+    },
+    {
+      "name": "City Planning and Development Office",
+      "purpose": "City planning inquiries",
+      "room": "211",
+      "extension": "1275"
     }
   ],
   "cityHall": {

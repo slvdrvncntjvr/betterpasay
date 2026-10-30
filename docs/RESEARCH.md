@@ -67,3 +67,7 @@ Community starters retain their own licenses. Their documentation and designs we
 Homepage photography is reused under **CC BY-SA 4.0**: [Lawrence Ruiz’s 2016 view of the Mall of Asia complex](https://commons.wikimedia.org/wiki/File:View_of_Pasay_City_at_SM_Mall_of_Asia.tif) and [Patrick Roque’s 2017 Manila Bay sunset](<https://commons.wikimedia.org/wiki/File:Manila_Bay_sunset_-_from_Mall_of_Asia_seaside_(Pasay)(2017-12-31).jpg>). WebP conversion, responsive display crops and the hero overlay are disclosed on `/about/#credits`. Those image assets retain CC BY-SA 4.0. PSA data is attributed under CC BY 4.0 on city/barangay pages. Locally hosted Manrope retains its SIL Open Font License at `public/fonts/OFL.txt`.
 
 Check specific reuse terms before mirroring or extensively reproducing a document. The repository's MIT license covers only original contributions.
+
+## Typography refinement � 30 October 2026
+
+The active design now uses locally hosted Source Sans 3 and Source Serif 4, obtained from their `ofl/sourcesans3` and `ofl/sourceserif4` directories in the Google Fonts repository. The original variable TTF files were converted to WOFF2 without design changes or subsetting. Their SIL Open Font Licenses are retained as `public/fonts/SOURCE-SANS-OFL.txt` and `public/fonts/SOURCE-SERIF-OFL.txt` and linked from the credits page. The earlier Manrope asset and license remain in the repository but are no longer the active typeface. Homepage photographs now use plain captions without the former text overlay.

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import Icon from '../../components/Icon.astro';
+import documents from '../../data/documents.json';
 import {
   services,
   sourceFor,
@@ -29,6 +30,11 @@ const details = service as Service & {
   scope?: string;
 };
 const source = sourceFor(service.sourceId);
+const relatedDocuments = documents.filter(
+  (item) =>
+    item.sourceId === service.sourceId ||
+    ('serviceId' in item && item.serviceId === service.id),
+);
 ---
 
 <Base title={service.title} description={service.description}>
@@ -67,6 +73,12 @@ const source = sourceFor(service.sourceId);
           <section class="guide-section" aria-labelledby="requirements-heading">
             <p class="eyebrow section-kicker">01 / Prepare</p>
             <h2 id="requirements-heading">What to bring</h2>
+            {details.requirements?.length && (
+              <p class="small">
+                Selected requirements from the official guide. Check its
+                complete checklist for your circumstances before visiting.
+              </p>
+            )}
             {details.requirements?.length ? (
               <ul class="requirement-list">
                 {details.requirements.map((item) => (
@@ -143,6 +155,13 @@ const source = sourceFor(service.sourceId);
           <p class="source-format">
             {source.format} · {source.publisher}
           </p>
+          {source.format === 'PDF' && (
+            <p class="small">
+              This PDF explains the service; it is not a blank application form.{' '}
+              {source.url.includes('citizens-charter') &&
+                'It opens the full charter (about 28.5 MB); page jumps depend on your PDF viewer.'}
+            </p>
+          )}
           <dl>
             <dt>Last checked</dt>
             <dd>
@@ -159,6 +178,11 @@ const source = sourceFor(service.sourceId);
             <dt>What we reviewed</dt>
             <dd>{source.note}</dd>
           </dl>
+          {relatedDocuments.map((item) => (
+            <a class="related-link" href={`/documents/#${item.id}`}>
+              Document details: {item.title} →
+            </a>
+          ))}
           <a class="related-link" href="/documents/">
             Browse the document library <Icon name="arrow" size={17} />
           </a>
@@ -353,6 +377,10 @@ const source = sourceFor(service.sourceId);
     color: #f4dbe6;
     margin: 12px 0 24px;
     font-size: 0.75rem !important;
+  }
+  .official-card > .small {
+    color: #f7e1eb;
+    font-size: 0.875rem;
   }
   .official-card dl {
     margin: 0;

@@ -32,9 +32,9 @@ const nav = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
-      href="/fonts/manrope-regular.ttf"
+      href="/fonts/source-sans-3.woff2"
       as="font"
-      type="font/ttf"
+      type="font/woff2"
       crossorigin
     />
     <title>{title} | Better Pasay</title>
@@ -60,18 +60,17 @@ const nav = [
     <header class="header-wrap">
       <div class="site-header container">
         <a class="brand" href="/" aria-label="Better Pasay home">
-          <span class="brand-mark" aria-hidden="true">
-            <Icon name="sun" size={27} />
-            <span class="brand-waves"></span>
-          </span>
-          <span>
-            better
-            <span class="brand-place">
-              pasay<span class="brand-period">.</span>
-            </span>
-          </span>
+          Better Pasay
         </a>
-        <nav aria-label="Main navigation">
+        <button
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+          hidden
+        >
+          Menu <span aria-hidden="true">☰</span>
+        </button>
+        <nav id="main-navigation" aria-label="Main navigation">
           {nav.map(({ href, label }) => (
             <a
               href={href}
@@ -85,7 +84,11 @@ const nav = [
             </a>
           ))}
         </nav>
-        <a class="header-hotline" href="/contact/">
+        <a
+          class="header-hotline"
+          href="/contact/"
+          aria-label="Hotlines and help"
+        >
           <Icon name="phone" size={16} />
           <span>Hotlines & help</span>
         </a>
@@ -100,35 +103,31 @@ const nav = [
           <a class="footer-brand" href="/">
             better pasay<span>.</span>
           </a>
-          <p>
-            A better city starts
-            <br />
-            with better information.
-          </p>
+          <p>Public information for Pasay City.</p>
           <p class="small">
-            An open-source, community-led guide to Pasay City. Built by
-            volunteers, for everyone who calls it home.
+            An independent guide to local services and public records, with
+            links to the government sources.
           </p>
           <a class="footer-network" href="https://lgu.bettergov.ph/">
-            Explore the Better LGU directory <Icon name="external" size={14} />
+            Better LGU directory <Icon name="external" size={14} />
           </a>
         </div>
         <div>
-          <h2>Your city</h2>
-          <a href="/city/">Discover Pasay</a>
+          <h2>Pasay City</h2>
+          <a href="/city/">City profile</a>
           <a href="/government/">Government directory</a>
           <a href="/barangays/">Find your barangay</a>
           <a href="/contact/">Contacts & hotlines</a>
         </div>
         <div>
-          <h2>Your resources</h2>
+          <h2>Public information</h2>
           <a href="/services/">Public services</a>
           <a href="/documents/">Documents & guides</a>
           <a href="/transparency/">Transparency</a>
           <a href="https://pasay.gov.ph/">Official city portal ↗</a>
         </div>
         <div>
-          <h2>Build with us</h2>
+          <h2>The project</h2>
           <a href="/about/">About Better Pasay</a>
           <a href="/about/#contribute">Become a contributor</a>
           <a href={project.issues}>Suggest a correction ↗</a>
@@ -136,14 +135,34 @@ const nav = [
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Better Pasay. Made for the community.
-        </span>
-        <span>
-          <span class="status-dot"></span> Open source. Open to everyone.
-        </span>
+        <span>© {new Date().getFullYear()} Better Pasay</span>
+        <span>Independent and open source</span>
         <a href="/about/#credits">Sources & image credits</a>
       </div>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const navigation =
+        document.querySelector<HTMLElement>('#main-navigation');
+      if (menu && navigation) {
+        menu.hidden = false;
+        navigation.classList.add('enhanced-navigation');
+        menu.addEventListener('click', () => {
+          const expanded = menu.getAttribute('aria-expanded') !== 'true';
+          menu.setAttribute('aria-expanded', String(expanded));
+          navigation.classList.toggle('is-open', expanded);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (
+            event.key === 'Escape' &&
+            menu.getAttribute('aria-expanded') === 'true'
+          ) {
+            menu.setAttribute('aria-expanded', 'false');
+            navigation.classList.remove('is-open');
+            menu.focus();
+          }
+        });
+      }
+    </script>
   </body>
 </html>

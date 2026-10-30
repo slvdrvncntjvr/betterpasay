@@ -74,5 +74,15 @@
     "period": "2025 report · 1st edition",
     "caution": "Published by the city; Better Pasay has not independently audited the survey.",
     "provenanceId": "transparency"
+  },
+  {
+    "id": "appropriations-september-2026",
+    "title": "Appropriations, allotments, obligations & balances",
+    "category": "Public finances",
+    "description": "Statement listed in the city budget index under SARO.",
+    "sourceId": "appropriations-september-2026",
+    "period": "As of 30 September 2026",
+    "caution": "PDF opened; numerical tables have not been reviewed or analyzed.",
+    "provenanceId": "budget"
   }
 ]

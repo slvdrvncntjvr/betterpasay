@@ -25,7 +25,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
 >
   <PageIntro
     eyebrow="Contact & help"
-    title="The right contact, close at hand."
+    title="Contacts and hotlines"
     description="Call for emergency assistance, ask City Hall a question or find the department that handles your concern. Numbers below come from government sources."
   />
   <div class="container contact-content">
@@ -82,7 +82,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     </section>
     <section id="city-hall" class="content-section">
       <p class="eyebrow">General inquiries</p>
-      <h2>Get in touch with City Hall.</h2>
+      <h2>City Hall inquiries</h2>
       <div class="city-hall-grid">
         <article class="city-hall-card">
           <Icon name="building" size={33} />
@@ -157,7 +157,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     </section>
     <section id="other-contacts" class="content-section">
       <p class="eyebrow">Local contacts</p>
-      <h2>Hospital, traffic & additional help.</h2>
+      <h2>Hospital and other contacts</h2>
       <div class="contact-grid other-contacts">
         {otherContacts.map((contact) => (
           <article>
@@ -230,7 +230,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     padding-bottom: 70px;
   }
   .review {
-    font-size: 0.76rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .page-links {
@@ -238,7 +238,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     flex-wrap: wrap;
     gap: 13px 28px;
     padding: 14px 0 25px;
-    font-size: 0.87rem;
+    font-size: 0.875rem;
   }
   .content-section {
     padding: 40px 0 50px;
@@ -270,7 +270,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     text-align: center;
     background: #290d17;
     color: #fff;
-    border-radius: 8px;
+    border-radius: 3px;
     border-top: 5px solid #cf3f73;
     text-decoration: none;
     padding: 20px;
@@ -283,7 +283,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     color: #f3adc9;
   }
   .emergency-call span {
-    font-size: 0.76rem;
+    font-size: 0.875rem;
   }
   .emergency-call:hover {
     background: #682d43;
@@ -298,13 +298,13 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     padding: 26px;
     background: #fff;
     border: 1px solid #eadde3;
-    border-radius: 7px;
+    border-radius: 3px;
     display: flex;
     flex-direction: column;
     align-items: start;
   }
   .agency {
-    font-size: 0.74rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-bottom: 12px;
   }
@@ -329,7 +329,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   }
   .source-link {
     display: block;
-    font-size: 0.71rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-top: 18px;
   }
@@ -343,7 +343,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     padding: 30px;
     border: 1px solid #eadde3;
     background: #fdf7fa;
-    border-radius: 7px;
+    border-radius: 3px;
   }
   .city-hall-card > svg {
     margin-bottom: 20px;
@@ -357,7 +357,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     line-height: 1.8;
   }
   .city-hall-card dl {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
   .city-hall-card dl > div {
     padding: 13px 0;
@@ -373,11 +373,11 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     overflow-wrap: anywhere;
   }
   .source-note {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .city-hall-card .text-link {
-    font-size: 0.77rem;
+    font-size: 0.875rem;
   }
   .inquiry-guide {
     padding-top: 12px;
@@ -416,7 +416,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     margin-top: 28px;
   }
   .listing-note {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     color: #6d6266;
     margin-top: 22px;
   }
@@ -427,24 +427,24 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     gap: 30px;
     padding: 30px;
     background: #ebf7ef;
-    border-radius: 7px;
+    border-radius: 3px;
     margin-bottom: 45px;
   }
   .tourism-contact h2 {
     font-size: 1.7rem;
   }
   .tourism-contact p {
-    font-size: 0.87rem;
+    font-size: 0.875rem;
     max-width: 650px;
   }
   .tourism-contact > a {
     flex-shrink: 0;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
   }
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.8rem;
+    font-size: 0.875rem;
     color: #6d6266;
   }
   .sources h2 {
@@ -459,7 +459,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   }
   .sources a span {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.875rem;
     overflow-wrap: anywhere;
   }
   @media (max-width: 850px) {
