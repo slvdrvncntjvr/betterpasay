@@ -1,0 +1,5 @@
+# Match Prettier and CI on Windows checkouts.
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.webp binary
