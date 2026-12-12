@@ -1,6 +1,6 @@
 # ui-2: a friendlier Better Pasay
 
-Design experiment, 30 October 2026. `ui-1` preserves the starting portal at `f5b3520`; `ui-2` branches directly from that checkpoint. Work remains local until a separate push or deployment is requested.
+This design experiment began on 30 October 2026. [`ui-1`](https://github.com/slvdrvncntjvr/betterpasay/tree/ui-1) preserves the starting portal at `f5b3520`. [`ui-2`](https://github.com/slvdrvncntjvr/betterpasay/tree/ui-2) branches directly from that checkpoint.
 
 ## Direction
 
@@ -45,4 +45,4 @@ Typography pass, 14 November 2026: the rendered font audit passed on 11 routes a
 - Final homepage axe checks at 390 and 1440 px: zero WCAG A/AA violations.
 - An additional browser inspection covered 11 routes at 320, 390, 768, 1024 and 1440 px: no horizontal overflow, failed images or unexpected response codes. Lazy images were explicitly loaded before inspection. Desktop/mobile homepage, service and document screenshots were saved under the ignored `.local/` directory.
 
-This is a local design experiment; no external records or BetterLGU directory entries are changed. Automated checks and screenshot review do not substitute for resident usability testing.
+On 12 December 2026, `npm run validate` passed again on the typography changes. It built 32 pages and passed 8 content and internal-link tests and 51 browser tests. The mobile menu test skips desktop by design. All 36 source entries responded to the link checker. These availability checks leave the content review dates unchanged. Resident usability testing remains open.
