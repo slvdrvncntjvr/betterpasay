@@ -2,17 +2,17 @@
 
 An independent, community-led public information portal for **Pasay City, Metro Manila, Philippines**.
 
-**Status: Work in Progress.** The redesigned portal is implemented locally. No public deployment has been made.
+**Work in Progress.** The source code is public. The portal has yet to launch. You can [run it locally](#local-setup) or [help review the content](CONTRIBUTING.md).
 
-**Selected design:** `main` and `dev` use the official Pasay website’s rose, berry and eco-green palette. The earlier navy-and-yellow design remains available in Git history at [`5eee77d`](https://github.com/slvdrvncntjvr/betterpasay/commit/5eee77d). Use `dev` for ongoing work and `main` for the accepted version. See [the palette reference](docs/CITY-PALETTE.md).
+Use `main` for the accepted version and `dev` for ongoing work. Both use the [Pasay city palette](docs/CITY-PALETTE.md). The earlier navy-and-yellow design remains available at [`5eee77d`](https://github.com/slvdrvncntjvr/betterpasay/commit/5eee77d).
 
-| Field                            | Details                                                                                                                           |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Repository                       | [slvdrvncntjvr/betterpasay](https://github.com/slvdrvncntjvr/betterpasay)                                                         |
-| Maintainer                       | [@slvdrvncntjvr](https://github.com/slvdrvncntjvr)                                                                                |
-| Registration                     | [Better LGU Directory PR #319](https://github.com/jmacj/better-lgu-directory/pull/319), merged per the maintainer's project brief |
-| Public website / project socials | Not yet available                                                                                                                 |
-| Initial source review            | 28 October 2026                                                                                                                   |
+| Field                            | Details                                                                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Repository                       | [slvdrvncntjvr/betterpasay](https://github.com/slvdrvncntjvr/betterpasay)                                                                                                  |
+| Maintainer                       | [@slvdrvncntjvr](https://github.com/slvdrvncntjvr)                                                                                                                         |
+| BetterLGU directory              | [Pasay registration #319](https://github.com/jmacj/better-lgu-directory/pull/319) · [Work in Progress update #583](https://github.com/jmacj/better-lgu-directory/pull/583) |
+| Public website / project socials | Not yet available                                                                                                                                                          |
+| Initial source review            | 28 October 2026                                                                                                                                                            |
 
 Better Pasay is not an official Pasay City government website. It does not claim government endorsement or formal BetterGov.ph affiliation, process applications, or collect payments.
 
@@ -55,6 +55,15 @@ npm run preview
 
 Stop a dev server on port 4321 first, or pass `-- --port 4323`. Browser tests use port 4322.
 
+### Preview the design branches
+
+To explore a design locally, run `git switch ui-1` or `git switch ui-2` after cloning and before starting the dev server. Return with `git switch main`.
+
+- [`ui-1`](https://github.com/slvdrvncntjvr/betterpasay/tree/ui-1) puts search first and uses Source Sans 3 and Source Serif 4.
+- [`ui-2`](https://github.com/slvdrvncntjvr/betterpasay/tree/ui-2) adds a shared Nunito type scale, Pasay photo collages and shortcuts to everyday tasks. See the [design notes and BetterLGU references](https://github.com/slvdrvncntjvr/betterpasay/blob/ui-2/docs/UI-2-DESIGN.md).
+
+Both branches also include a lost senior ID guide and an expanded document library. The counts above describe `main` and `dev`.
+
 ## Validation
 
 ```sh
@@ -84,11 +93,11 @@ Astro generates static HTML, TypeScript supports content helpers and search, and
 - `tests/`, `scripts/`: validation and source availability checker.
 - `docs/`: research, maintenance, stack and deployment notes.
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and [content maintenance](docs/CONTENT.md). [Report a correction](https://github.com/slvdrvncntjvr/betterpasay/issues/new?template=content-correction.yml) with a public source and check date. Do not submit private records. The remote issue template becomes available after these changes are pushed; this task does not push changes.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [content maintenance](docs/CONTENT.md). [Report a correction](https://github.com/slvdrvncntjvr/betterpasay/issues/new?template=content-correction.yml) with a public source and check date. Do not submit private records.
 
 ## Deployment
 
-The `dist/` output is suitable for static hosting. Follow [deployment instructions](docs/DEPLOYMENT.md) when public deployment is separately authorized. CI validates but never deploys. Keep status Work in Progress until launch. The public directory listing changes only after its separate upstream PR is merged.
+The `dist/` output is suitable for static hosting. Follow the [deployment instructions](docs/DEPLOYMENT.md) when public deployment is separately authorized. CI runs validation only. After launch, verify the public URL and [update the existing BetterLGU entry](https://lgu.bettergov.ph/contributing#updating-an-existing-entry) to Active.
 
 ## License
 

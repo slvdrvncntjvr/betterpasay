@@ -1,6 +1,6 @@
 ﻿# Roadmap
 
-Status: **Work in Progress**. First working version implemented locally; public deployment is separate.
+**Work in Progress.** The first working version is available on GitHub. The portal has yet to launch.
 
 ## 1. Define the first release
 
@@ -22,9 +22,8 @@ See [research](docs/RESEARCH.md) and [stack decision](docs/STACK.md).
 - [x] Add search/filtering, shareable URLs, no-JavaScript fallback, empty/error states and 404.
 - [x] Add review notes, verification dates, attribution and correction links.
 - [x] Add content/search tests, browser/accessibility checks and validation-only CI.
+- [x] Submit the [BetterLGU status update for Pasay City](https://github.com/jmacj/better-lgu-directory/pull/583) from Planned to Work in Progress.
 - [ ] Complete manual screen-reader review and tests on physical low-end phones before launch.
-
-Project status is Work in Progress. Keep the Pasay entry in the separate Better LGU directory checkout consistent; an upstream PR is needed to change the public listing.
 
 ## 3. Close content gaps
 
