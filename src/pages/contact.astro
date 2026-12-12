@@ -230,7 +230,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     padding-bottom: 70px;
   }
   .review {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .page-links {
@@ -238,7 +238,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     flex-wrap: wrap;
     gap: 13px 28px;
     padding: 14px 0 25px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .content-section {
     padding: 40px 0 50px;
@@ -247,9 +247,9 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   .content-section h2,
   .tourism-contact h2,
   .sources h2 {
-    font-family: var(--sans);
-    font-weight: 750;
-    letter-spacing: -0.04em;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
   }
   .eyebrow {
     color: #6d6266;
@@ -263,7 +263,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   }
   .emergency-heading > div > p:last-child {
     color: #6d6266;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
   }
   .emergency-call {
     display: block;
@@ -277,13 +277,13 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   }
   .emergency-call strong {
     display: block;
-    font-size: 3.9rem;
-    line-height: 1.2;
+    font-size: var(--text-emergency);
+    line-height: var(--leading-label);
     letter-spacing: -0.04em;
     color: #f3adc9;
   }
   .emergency-call span {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .emergency-call:hover {
     background: #682d43;
@@ -304,12 +304,12 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     align-items: start;
   }
   .agency {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-bottom: 12px;
   }
   .contact-grid h3 {
-    font-size: 1.14rem;
+    font-size: var(--text-card-title);
     margin-bottom: 20px;
   }
   .phone-list {
@@ -321,15 +321,15 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    font-size: 1.15rem;
-    font-weight: 750;
+    font-size: var(--text-lead);
+    font-weight: var(--weight-strong);
     padding: 10px 0;
     min-height: 44px;
     color: #5a2639;
   }
   .source-link {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-top: 18px;
   }
@@ -349,22 +349,22 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     margin-bottom: 20px;
   }
   .city-hall-card h3 {
-    font-size: 1.3rem;
+    font-size: var(--text-subheading);
   }
   .address {
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: #6d6266;
-    line-height: 1.8;
+    line-height: var(--leading-body);
   }
   .city-hall-card dl {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .city-hall-card dl > div {
     padding: 13px 0;
     border-top: 1px solid #eadde3;
   }
   .city-hall-card dt {
-    font-weight: 700;
+    font-weight: var(--weight-strong);
     margin-bottom: 4px;
   }
   .city-hall-card dd {
@@ -373,18 +373,18 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     overflow-wrap: anywhere;
   }
   .source-note {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .city-hall-card .text-link {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .inquiry-guide {
     padding-top: 12px;
   }
   .inquiry-guide ol {
     padding-left: 22px;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .inquiry-guide li {
@@ -392,7 +392,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     padding-left: 8px;
   }
   .inquiry-guide > p {
-    font-size: 0.88rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .quick-links {
@@ -408,15 +408,15 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     gap: 15px;
     border-bottom: 1px solid #eadde3;
     padding: 10px 0;
-    font-size: 0.88rem;
-    font-weight: 650;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
   }
   .other-contacts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-top: 28px;
   }
   .listing-note {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-top: 22px;
   }
@@ -431,24 +431,24 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
     margin-bottom: 45px;
   }
   .tourism-contact h2 {
-    font-size: 1.7rem;
+    font-size: var(--text-subheading);
   }
   .tourism-contact p {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     max-width: 650px;
   }
   .tourism-contact > a {
     flex-shrink: 0;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .sources h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
     color: #290d17;
   }
   .sources ul {
@@ -459,7 +459,7 @@ const otherContacts = city.emergency.filter((contact) => !contact.primary);
   }
   .sources a span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     overflow-wrap: anywhere;
   }
   @media (max-width: 850px) {

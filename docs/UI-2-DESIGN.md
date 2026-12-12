@@ -28,10 +28,13 @@ The Los Baños homepage did not expose readable content through the text browser
 
 - Nunito Latin variable WOFF2 is locally served from `public/fonts/nunito-latin.woff2`, downloaded through the Google Fonts CSS API. Its [upstream source](https://github.com/google/fonts/tree/main/ofl/nunito) and `public/fonts/NUNITO-OFL.txt` record provenance and licensing. No runtime font requests go to Google.
 - Existing Pasay and Manila Bay photos retain their historical dates, credits and CC BY-SA 4.0 licenses on `/about/#credits`.
-- `src/styles/ui-2.css` supplies the experiment’s theme after the shared stylesheet; `src/pages/index.astro` supplies the new homepage. Existing routes, content records and directory scripts are retained.
+- `src/styles/typography.css` owns the Nunito font, size scale, weights, line heights and heading spacing for the entire portal. Body text uses 16 px, supporting text 14 px and captions at least 12 px; search inputs stay at 16 px on phones. Heading sizes respond to the viewport through shared values.
+- `src/styles/ui-2.css` supplies the experiment’s theme after the shared stylesheet; `src/pages/index.astro` supplies the new homepage. Page-specific styles use the same typography values, including the document library, city profile, government directory, barangays, contacts and service guides. Existing routes, content records and directory scripts are retained.
 - Responsive layouts cover narrow phones, tablets and desktops. Hover movement respects reduced-motion preferences.
 
 ## Verification
+
+Typography pass, 14 November 2026: the rendered font audit passed on 11 routes at 320, 390 and 1440 px (33 combinations), with one Nunito family, consistent main heading weights, no text below 12 px and no horizontal overflow. The 24 existing desktop/mobile accessibility and layout checks passed, along with formatting, the 32-page production build and all 8 content/internal-link tests. Astro reported zero errors, warnings or hints.
 
 - Formatting check: passed across the repository.
 - Astro check: 24 files, zero errors, warnings or hints.

@@ -203,18 +203,18 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .review,
   .source-line {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .review time {
-    font-weight: 600;
+    font-weight: var(--weight-medium);
   }
   .page-links {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 28px;
     padding: 14px 0 26px;
-    font-size: 0.88rem;
+    font-size: var(--text-small);
   }
   .page-links a {
     display: inline-flex;
@@ -235,22 +235,22 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .city-facts strong {
     display: block;
-    font-size: clamp(2.1rem, 4vw, 3.1rem);
-    line-height: 1.2;
+    font-size: var(--text-stat);
+    line-height: var(--leading-label);
     letter-spacing: -0.04em;
     color: #f3adc9;
   }
   .city-facts span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     margin: 10px 0;
   }
   .city-facts a {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #fff;
   }
   .census-note {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     padding: 18px 0;
     color: #6d6266;
   }
@@ -265,9 +265,9 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   .content-section h2,
   .next-step h2,
   .sources h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
   }
   .geography p:not(.eyebrow):not(.source-line) {
     color: #6d6266;
@@ -291,7 +291,7 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
     gap: 20px;
     padding: 14px 0;
     border-bottom: 1px solid #eadde3;
-    font-size: 0.88rem;
+    font-size: var(--text-small);
   }
   .boundary-card dl > div:last-child {
     border-bottom: 0;
@@ -301,14 +301,14 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
     gap: 20px;
     padding: 14px 0;
     margin-bottom: 0;
-    font-size: 1rem;
-    font-weight: 700;
+    font-size: var(--text-base);
+    font-weight: var(--weight-heading);
     justify-content: start;
     align-items: center;
     border-bottom: 3px solid #cf3f73;
   }
   .boundary-card dt {
-    font-weight: 650;
+    font-weight: var(--weight-medium);
   }
   .boundary-card dd {
     margin: 0;
@@ -320,8 +320,8 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .section-description {
     max-width: 740px;
-    font-size: 0.9rem;
-    line-height: 1.7;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
     color: #6d6266;
   }
   .timeline {
@@ -336,8 +336,8 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
     padding: 0 0 30px;
   }
   .timeline-date {
-    font-weight: 750;
-    font-size: 0.875rem;
+    font-weight: var(--weight-strong);
+    font-size: var(--text-small);
     padding-top: 4px;
   }
   .timeline li > div {
@@ -349,7 +349,7 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .timeline p {
     max-width: 760px;
-    font-size: 0.91rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-bottom: 8px;
   }
@@ -370,14 +370,14 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .place-grid article > p:not(.eyebrow) {
     color: #6d6266;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .place-grid article .text-link {
     margin-top: auto;
   }
   .place-index {
-    font-size: 1.9rem;
-    font-weight: 750;
+    font-size: var(--text-section);
+    font-weight: var(--weight-strong);
     color: #a52b58;
     margin-bottom: 22px;
   }
@@ -391,10 +391,10 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
     margin-block: 25px 50px;
   }
   .next-step h2 {
-    font-size: 1.8rem;
+    font-size: var(--text-section);
   }
   .next-step p {
-    font-size: 0.88rem;
+    font-size: var(--text-small);
   }
   .next-links {
     display: flex;
@@ -407,17 +407,17 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    font-size: 0.9rem;
-    font-weight: 650;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
   }
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .sources h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
     color: #290d17;
   }
   .sources ul {
@@ -428,7 +428,7 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
   }
   .sources a span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     overflow-wrap: anywhere;
   }
   .source-line {
@@ -460,7 +460,7 @@ const sourceFor = (key: string) => sources[key as keyof typeof sources];
       padding: 23px 16px;
     }
     .city-facts strong {
-      font-size: 2rem;
+      font-size: var(--text-stat);
     }
     .place-grid {
       grid-template-columns: 1fr;

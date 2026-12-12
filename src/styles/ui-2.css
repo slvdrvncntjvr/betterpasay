@@ -1,11 +1,4 @@
 ﻿/* ui-2: a warm, neighborly direction for the entire Pasay portal. */
-@font-face {
-  font-family: 'Nunito';
-  src: url('/fonts/nunito-latin.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-}
 :root {
   --paper: #fffaf2;
   --ink: #342632;
@@ -22,23 +15,21 @@
   --city-green-soft: #e3f1e7;
   --sage: #fcecf0;
   --yellow: #f8cd69;
-  --sans: 'Nunito', 'Segoe UI', sans-serif;
-  --serif: var(--sans);
 }
 body {
-  font-size: 16px;
-  line-height: 1.7;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
 }
 h1,
 h2,
 h3 {
-  font-family: var(--sans);
-  font-weight: 850;
-  letter-spacing: -0.045em;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
 }
 h3 {
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
 }
 ::selection {
   background: #f5c2d6;
@@ -53,8 +44,8 @@ h3 {
 .button {
   min-height: 48px;
   border-radius: 100px;
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
   padding: 12px 23px;
   background: var(--city-pink);
   border-color: var(--city-pink);
@@ -72,19 +63,19 @@ h3 {
   color: white;
 }
 .text-link {
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   color: #963052;
 }
 .community-bar {
   border-top: 0;
   background: #f7e9e9;
   border-bottom: 1px solid #efdcdf;
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
   color: #654453;
   padding-block: 8px;
 }
 .community-bar strong {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 .utility-links {
   gap: 18px;
@@ -98,11 +89,11 @@ h3 {
   gap: 25px;
 }
 .brand {
-  font-family: var(--sans);
-  font-size: 1.45rem;
-  font-weight: 900;
+  font-family: var(--font-body);
+  font-size: var(--text-brand);
+  font-weight: var(--weight-display);
   line-height: 0.95;
-  letter-spacing: -0.055em;
+  letter-spacing: var(--tracking-heading);
   gap: 9px;
 }
 .brand-place {
@@ -122,15 +113,15 @@ h3 {
   gap: 5px;
 }
 .site-header nav a {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
   padding: 9px 11px;
   border-radius: 100px;
 }
 .site-header nav a[aria-current='page'] {
   background: #f9e7ed;
   color: #96254f;
-  font-weight: 800;
+  font-weight: var(--weight-strong);
 }
 .site-header nav a[aria-current='page']:after {
   display: none;
@@ -144,8 +135,8 @@ h3 {
   background: #e8f0e4;
   border-radius: 100px;
   padding: 9px 14px;
-  font-size: 0.8rem;
-  font-weight: 800;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
 }
 .menu-toggle {
   border-radius: 100px;
@@ -166,10 +157,10 @@ h3 {
 .welcome-eyebrow,
 .section-kicker {
   color: #8c3454;
-  font-size: 0.66rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 1.6;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
   margin-bottom: 18px;
 }
 .welcome-eyebrow {
@@ -186,10 +177,10 @@ h3 {
   margin-inline: 4px;
 }
 .welcome-copy h1 {
-  font-size: clamp(3.1rem, 5.2vw, 4.55rem);
-  line-height: 1.08;
-  letter-spacing: -0.065em;
-  font-weight: 900;
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-heading);
+  font-weight: var(--weight-display);
   margin-bottom: 23px;
 }
 .welcome-copy h1 > span {
@@ -212,8 +203,8 @@ h3 {
   z-index: -1;
 }
 .welcome-description {
-  font-size: 1.05rem;
-  line-height: 1.8;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
   color: #75636c;
   max-width: 46ch;
   margin-bottom: 26px;
@@ -223,8 +214,8 @@ h3 {
 }
 .welcome-search label {
   display: block;
-  font-size: 0.9rem;
-  font-weight: 850;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
   margin-bottom: 9px;
 }
 .welcome-search-field {
@@ -252,7 +243,7 @@ h3 {
   padding-block: 10px;
   color: var(--ink);
   background: transparent;
-  font-size: 0.87rem;
+  font-size: var(--text-base);
 }
 .welcome-search-field input::placeholder {
   color: #80717b;
@@ -268,7 +259,7 @@ h3 {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 13px;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   margin-top: 16px;
 }
 .welcome-suggestions > span {
@@ -276,7 +267,7 @@ h3 {
 }
 .welcome-suggestions a {
   text-decoration: none;
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -290,7 +281,7 @@ h3 {
   align-items: center;
   gap: 7px;
   color: #806573;
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
   margin: 23px 0 0;
 }
 .pasay-collage {
@@ -336,8 +327,8 @@ h3 {
   background: linear-gradient(transparent, #28212cd9);
   padding: 36px 19px 15px;
   color: white;
-  font-size: 0.8rem;
-  font-weight: 800;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
   text-align: right;
   padding-left: 45%;
 }
@@ -346,8 +337,8 @@ h3 {
 }
 .collage-main figcaption > span {
   display: block;
-  font-size: 0.62rem;
-  font-weight: 600;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
   padding-left: 0;
   color: #fff5f6;
 }
@@ -385,8 +376,8 @@ h3 {
   justify-content: center;
   gap: 14px;
   padding: 10px 0;
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
   color: #7b495d;
 }
 .collage-note {
@@ -400,8 +391,8 @@ h3 {
   background: #e3eedf;
   border: 1px solid #d4e3ce;
   border-radius: 16px;
-  font-size: 0.73rem;
-  line-height: 1.6;
+  font-size: var(--text-caption);
+  line-height: var(--leading-body);
   color: #385544;
   text-decoration: none;
   transform: rotate(3deg);
@@ -409,7 +400,7 @@ h3 {
 }
 .collage-note strong {
   display: block;
-  font-weight: 900;
+  font-weight: var(--weight-strong);
 }
 .note-heart {
   display: grid;
@@ -432,7 +423,7 @@ h3 {
   position: absolute;
   bottom: 0;
   right: 18px;
-  font-size: 0.61rem;
+  font-size: var(--text-caption);
   color: #796971;
   text-decoration-color: #c9afb8;
 }
@@ -460,12 +451,12 @@ h3 {
 }
 .handy-links strong {
   display: block;
-  font-size: 0.83rem;
-  font-weight: 850;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
 }
 .handy-links small {
   display: block;
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   margin-top: 3px;
 }
@@ -504,17 +495,17 @@ h3 {
   margin-bottom: 10px;
 }
 .friendly-heading h2 {
-  font-size: clamp(1.75rem, 2.65vw, 2.25rem);
+  font-size: var(--text-section);
   margin: 0 0 8px;
 }
 .friendly-heading p:last-child {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-base);
   margin: 0;
 }
 .friendly-heading > a {
   white-space: nowrap;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
 }
 .topic-grid {
   display: grid;
@@ -574,21 +565,20 @@ h3 {
   margin-bottom: 21px;
 }
 .topic-filipino {
-  position: absolute;
-  top: 39px;
-  right: 24px;
-  font-size: 0.64rem;
+  font-size: var(--text-caption);
   color: var(--topic-ink);
-  font-weight: 800;
+  font-weight: var(--weight-strong);
+  display: block;
+  margin: -8px 0 11px;
 }
 .topic-card h3 {
-  font-size: 1.2rem;
+  font-size: var(--text-card-title);
   margin-bottom: 6px;
 }
 .topic-card p {
   max-width: 28ch;
   margin: 0;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: #6b5964;
   padding-right: 20px;
 }
@@ -623,20 +613,20 @@ h3 {
   margin-bottom: 10px;
 }
 .everyday-intro h2 {
-  font-size: clamp(2.1rem, 3.5vw, 2.9rem);
-  line-height: 1.13;
+  font-size: var(--text-section);
+  line-height: var(--leading-heading);
   margin-bottom: 18px;
 }
 .everyday-intro > p:not(.section-kicker, .everyday-source) {
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: var(--text-base);
   max-width: 35ch;
 }
 .everyday-source {
   display: flex;
   gap: 10px;
   align-items: center;
-  font-size: 0.71rem;
+  font-size: var(--text-caption);
   color: #6c5860;
   margin: 28px 0 0;
 }
@@ -665,12 +655,12 @@ h3 {
 }
 .everyday-list strong {
   display: block;
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: var(--text-base);
+  font-weight: var(--weight-strong);
 }
 .everyday-list small {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--text-small);
   color: var(--muted);
   margin-top: 3px;
 }
@@ -737,18 +727,18 @@ h3 {
   background: #eee7f5;
 }
 .record-tag {
-  font-size: 0.59rem;
-  font-weight: 900;
-  letter-spacing: 0.1em;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
   color: #80616f;
   margin-bottom: 10px;
 }
 .open-city-card h3 {
-  font-size: 1.23rem;
+  font-size: var(--text-card-title);
   margin-bottom: 10px;
 }
 .open-city-card p {
-  font-size: 0.85rem;
+  font-size: var(--text-base);
   color: var(--muted);
   margin-bottom: 25px;
 }
@@ -761,8 +751,8 @@ h3 {
   margin-top: auto;
   padding-top: 17px;
   border-top: 1px solid #eee1db;
-  font-size: 0.75rem;
-  font-weight: 800;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
   color: #943759;
 }
 .open-city-card:hover {
@@ -775,7 +765,7 @@ h3 {
   gap: 7px;
   align-items: center;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
   margin: 20px 0 0;
 }
 .hometown-section {
@@ -812,19 +802,19 @@ h3 {
   border-radius: 11px;
   background: #fffaf2f2;
   color: #764859;
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: var(--text-small);
+  font-weight: var(--weight-strong);
 }
 .hometown-copy .section-kicker {
   margin-bottom: 13px;
 }
 .hometown-copy h2 {
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
-  line-height: 1.15;
+  font-size: var(--text-section);
+  line-height: var(--leading-heading);
   margin-bottom: 20px;
 }
 .hometown-copy > p:not(.section-kicker) {
-  font-size: 0.94rem;
+  font-size: var(--text-base);
   color: var(--muted);
   max-width: 43ch;
 }
@@ -838,13 +828,13 @@ h3 {
   flex-direction: column-reverse;
 }
 .hometown-numbers dt {
-  font-size: 0.7rem;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .hometown-numbers dd {
-  font-size: 1.9rem;
-  line-height: 1.3;
-  font-weight: 900;
+  font-size: var(--text-stat);
+  line-height: var(--leading-label);
+  font-weight: var(--weight-strong);
   color: #9c355b;
   margin: 0 0 3px;
   letter-spacing: -0.04em;
@@ -879,12 +869,12 @@ h3 {
   margin-bottom: 8px;
 }
 .neighbor-banner h2 {
-  font-size: 1.8rem;
+  font-size: var(--text-section);
   margin-bottom: 7px;
 }
 .neighbor-banner p:last-child {
   color: #745362;
-  font-size: 0.84rem;
+  font-size: var(--text-base);
   margin: 0;
   max-width: 65ch;
 }
@@ -910,41 +900,41 @@ h3 {
   color: #a33760;
 }
 .home-help > div > strong {
-  font-size: 0.88rem;
+  font-size: var(--text-small);
 }
 .home-help > div > a {
   flex-basis: 100%;
   padding-left: 31px;
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
 }
 .home-help > a {
   text-decoration: none;
 }
 .home-help > a > span {
   display: block;
-  font-size: 0.65rem;
+  font-size: var(--text-caption);
   color: var(--muted);
 }
 .home-help > a > strong {
   display: block;
-  font-size: 0.95rem;
+  font-size: var(--text-small);
 }
 .home-help > p {
   flex-basis: 100%;
-  font-size: 0.65rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   text-align: right;
   margin: 0;
 }
 .home-correction {
-  font-size: 0.74rem;
+  font-size: var(--text-caption);
   color: var(--muted);
   border-top: 1px solid var(--line);
   padding-block: 20px;
   margin-bottom: 0;
 }
 .home-correction a {
-  font-weight: 800;
+  font-weight: var(--weight-strong);
   color: #923255;
 }
 /* Carry the friendly visual language into service guides and city directories. */
@@ -953,16 +943,16 @@ h3 {
   margin-bottom: 32px;
 }
 .page-intro h1 {
-  font-weight: 900;
+  font-weight: var(--weight-heading);
   margin-block: 24px 15px;
-  font-size: clamp(2.4rem, 4.8vw, 3.8rem);
-  letter-spacing: -0.055em;
+  font-size: var(--text-page);
+  letter-spacing: var(--tracking-heading);
 }
 .page-intro .lead {
   color: #79636e;
 }
 .breadcrumb {
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
 }
 .notice,
 .directory-gap,
@@ -989,7 +979,7 @@ h3 {
 .filter-chips button,
 .resource-jump a {
   border-radius: 100px;
-  font-weight: 750;
+  font-weight: var(--weight-strong);
 }
 .filter-chips button[aria-pressed='true'] {
   background: #a22f5a;
@@ -1002,15 +992,15 @@ h3 {
   border-color: #e7dbd5;
 }
 .service-card h3 {
-  font-weight: 850;
-  letter-spacing: -0.035em;
+  font-weight: var(--weight-heading);
+  letter-spacing: var(--tracking-heading);
 }
 .service-card .card-top {
   margin-bottom: 20px;
 }
 .service-card .eyebrow {
-  font-size: 0.72rem;
-  font-weight: 800;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-strong);
 }
 .service-card .icon-box {
   background: #fae4ed;
@@ -1043,27 +1033,27 @@ h3 {
   border-color: transparent;
 }
 .service-card .card-bottom .small {
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
 }
 .resource-card {
   border-radius: 20px;
   background: #fffdfa;
 }
 .about-content h2 {
-  font-weight: 850;
+  font-weight: var(--weight-heading);
 }
 .detail-page h1 {
-  font-weight: 900;
+  font-weight: var(--weight-heading);
 }
 .empty-state {
   border-radius: 24px;
   background: #f8f0e9;
 }
 .footer-brand {
-  font-family: var(--sans);
-  font-weight: 900;
-  font-size: 1.9rem;
-  letter-spacing: -0.06em;
+  font-family: var(--font-body);
+  font-weight: var(--weight-display);
+  font-size: var(--text-brand);
+  letter-spacing: var(--tracking-heading);
 }
 .site-footer {
   padding-top: 54px;
@@ -1073,25 +1063,25 @@ h3 {
   gap: 40px;
 }
 .footer-grid h2 {
-  font-weight: 850;
+  font-weight: var(--weight-heading);
   color: #fff9f3;
 }
 .footer-grid > div:not(:first-child) > a {
-  font-size: 0.84rem;
+  font-size: var(--text-small);
   color: #e0c7d1;
 }
 .footer-intro > .small {
-  font-size: 0.8rem;
+  font-size: var(--text-caption);
 }
 .footer-intro > p:not(.small) {
-  font-size: 0.9rem;
+  font-size: var(--text-small);
 }
 .footer-network {
   color: #f8d595;
-  font-size: 0.76rem;
+  font-size: var(--text-caption);
 }
 .footer-bottom {
-  font-size: 0.72rem;
+  font-size: var(--text-caption);
 }
 @media (min-width: 901px) and (max-width: 1150px) {
   .site-header {
@@ -1101,7 +1091,7 @@ h3 {
     gap: 0;
   }
   .site-header nav a {
-    font-size: 0.76rem;
+    font-size: var(--text-small);
     padding-inline: 8px;
   }
   .header-hotline {
@@ -1120,7 +1110,7 @@ h3 {
     grid-template-columns: 1.15fr 1fr;
   }
   .welcome-copy h1 {
-    font-size: 3.4rem;
+    font-size: var(--text-display);
   }
   .pasay-collage {
     height: 410px;
@@ -1140,7 +1130,7 @@ h3 {
     right: -8px;
     bottom: 17px;
     padding: 10px;
-    font-size: 0.65rem;
+    font-size: var(--text-caption);
     gap: 6px;
   }
   .collage-note > svg {
@@ -1154,10 +1144,10 @@ h3 {
     gap: 7px;
   }
   .handy-links strong {
-    font-size: 0.74rem;
+    font-size: var(--text-small);
   }
   .handy-links small {
-    font-size: 0.64rem;
+    font-size: var(--text-caption);
   }
   .handy-icon {
     width: 30px;
@@ -1181,17 +1171,17 @@ h3 {
     min-height: 80px;
   }
   .brand {
-    font-size: 1.3rem;
+    font-size: var(--text-brand);
   }
   .menu-toggle {
     border-radius: 100px;
     background: #fffaf2;
     border-color: #d9c7cf;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
   }
   .site-header nav a {
     padding: 12px 15px;
-    font-size: 0.92rem;
+    font-size: var(--text-small);
   }
   .site-header nav.is-open {
     gap: 6px;
@@ -1237,13 +1227,13 @@ h3 {
     position: static;
     display: block;
     margin: -8px 0 11px;
-    font-size: 0.64rem;
+    font-size: var(--text-caption);
   }
   .topic-card h3 {
-    font-size: 1.1rem;
+    font-size: var(--text-card-title);
   }
   .topic-card p {
-    font-size: 0.76rem;
+    font-size: var(--text-small);
   }
   .topic-arrow {
     bottom: 17px;
@@ -1256,16 +1246,16 @@ h3 {
     padding: 22px;
   }
   .open-city-card h3 {
-    font-size: 1.1rem;
+    font-size: var(--text-card-title);
   }
   .record-bottom {
-    font-size: 0.7rem;
+    font-size: var(--text-small);
   }
   .neighbor-banner h2 {
-    font-size: 1.55rem;
+    font-size: var(--text-section);
   }
   .neighbor-banner > .button {
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     padding-inline: 18px;
   }
 }
@@ -1274,13 +1264,13 @@ h3 {
     width: calc(100% - 36px);
   }
   .community-bar {
-    font-size: 0.64rem;
+    font-size: var(--text-caption);
   }
   .site-header {
     gap: 9px;
   }
   .brand {
-    font-size: 1.2rem;
+    font-size: var(--text-brand);
     gap: 4px;
   }
   .brand-sun {
@@ -1307,15 +1297,15 @@ h3 {
     padding: 0;
   }
   .welcome-eyebrow {
-    font-size: 0.61rem;
+    font-size: var(--text-caption);
     margin-bottom: 18px;
   }
   .welcome-copy h1 {
-    font-size: clamp(2.85rem, 10.8vw, 4.4rem);
+    font-size: var(--text-display);
     margin-bottom: 23px;
   }
   .welcome-description {
-    font-size: 0.97rem;
+    font-size: var(--text-lead);
     margin-bottom: 23px;
     max-width: 43ch;
   }
@@ -1323,30 +1313,30 @@ h3 {
     max-width: none;
   }
   .welcome-search label {
-    font-size: 0.86rem;
+    font-size: var(--text-small);
   }
   .welcome-search-field {
     border-radius: 14px;
     gap: 8px;
   }
   .welcome-search-field input {
-    font-size: 0.8rem;
+    font-size: var(--text-base);
   }
   .welcome-search-field > svg {
     width: 18px;
   }
   .welcome-search-field .button {
-    font-size: 0.8rem;
+    font-size: var(--text-small);
     min-height: 44px;
     padding-inline: 13px;
   }
   .welcome-suggestions {
-    font-size: 0.66rem;
+    font-size: var(--text-caption);
     gap: 5px 10px;
   }
   .welcome-footnote {
     margin-top: 15px;
-    font-size: 0.67rem;
+    font-size: var(--text-caption);
   }
   .pasay-collage {
     height: 347px;
@@ -1369,7 +1359,7 @@ h3 {
     border-radius: 65px 25px 25px 25px;
   }
   .collage-main figcaption {
-    font-size: 0.7rem;
+    font-size: var(--text-caption);
     padding-bottom: 12px;
   }
   .collage-sun {
@@ -1390,15 +1380,16 @@ h3 {
     height: 111px;
   }
   .collage-sunset figcaption {
-    font-size: 0.62rem;
+    font-size: var(--text-caption);
     gap: 7px;
     padding-top: 9px;
   }
   .collage-note {
     bottom: 20px;
     right: 0;
+    max-width: 55%;
     padding: 11px;
-    font-size: 0.65rem;
+    font-size: var(--text-caption);
   }
   .note-heart {
     width: 32px;
@@ -1412,7 +1403,7 @@ h3 {
   .collage-credit {
     bottom: -10px;
     right: 0;
-    font-size: 0.55rem;
+    font-size: var(--text-caption);
   }
   .handy-links {
     grid-template-columns: 1fr;
@@ -1429,10 +1420,10 @@ h3 {
     border-top: 1px solid #e9ded7;
   }
   .handy-links strong {
-    font-size: 0.83rem;
+    font-size: var(--text-small);
   }
   .handy-links small {
-    font-size: 0.7rem;
+    font-size: var(--text-caption);
   }
   .handy-icon {
     width: 33px;
@@ -1442,20 +1433,20 @@ h3 {
     padding-block: 45px;
   }
   .section-kicker {
-    font-size: 0.59rem;
-    letter-spacing: 0.11em;
+    font-size: var(--text-caption);
+    letter-spacing: var(--tracking-label);
   }
   .friendly-heading {
     gap: 13px;
     margin-bottom: 22px;
   }
   .friendly-heading h2 {
-    font-size: 1.85rem;
-    line-height: 1.2;
+    font-size: var(--text-section);
+    line-height: var(--leading-heading);
     max-width: 22ch;
   }
   .friendly-heading p:last-child {
-    font-size: 0.85rem;
+    font-size: var(--text-base);
   }
   .topic-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1476,17 +1467,17 @@ h3 {
     width: 24px;
   }
   .topic-filipino {
-    font-size: 0.58rem;
-    line-height: 1.5;
+    font-size: var(--text-caption);
+    line-height: var(--leading-label);
     margin-bottom: 8px;
   }
   .topic-card h3 {
-    font-size: 1.02rem;
+    font-size: var(--text-card-title);
     margin-bottom: 7px;
   }
   .topic-card p {
-    font-size: 0.74rem;
-    line-height: 1.55;
+    font-size: var(--text-small);
+    line-height: var(--leading-label);
     padding: 0;
   }
   .topic-arrow {
@@ -1501,11 +1492,11 @@ h3 {
     gap: 24px;
   }
   .everyday-intro h2 {
-    font-size: 2.3rem;
+    font-size: var(--text-section);
   }
   .everyday-intro > p:not(.section-kicker, .everyday-source) {
     max-width: 45ch;
-    font-size: 0.9rem;
+    font-size: var(--text-base);
   }
   .little-sun {
     float: right;
@@ -1523,10 +1514,10 @@ h3 {
     gap: 11px;
   }
   .everyday-list strong {
-    font-size: 0.83rem;
+    font-size: var(--text-base);
   }
   .everyday-list small {
-    font-size: 0.67rem;
+    font-size: var(--text-small);
   }
   .errand-icon {
     width: 38px;
@@ -1548,17 +1539,17 @@ h3 {
     margin-bottom: 17px;
   }
   .open-city-card h3 {
-    font-size: 1.25rem;
+    font-size: var(--text-card-title);
   }
   .open-city-card p {
     margin-bottom: 20px;
   }
   .record-bottom {
-    font-size: 0.78rem;
+    font-size: var(--text-small);
   }
   .open-city-note {
     align-items: start;
-    font-size: 0.67rem;
+    font-size: var(--text-caption);
   }
   .open-city-note svg {
     margin-top: 4px;
@@ -1572,19 +1563,19 @@ h3 {
     height: 280px;
   }
   .hometown-copy h2 {
-    font-size: 2.25rem;
+    font-size: var(--text-section);
   }
   .hometown-copy > p:not(.section-kicker) {
-    font-size: 0.9rem;
+    font-size: var(--text-base);
   }
   .hometown-numbers {
     gap: 36px;
   }
   .hometown-numbers dd {
-    font-size: 1.85rem;
+    font-size: var(--text-stat);
   }
   .hometown-numbers dt {
-    font-size: 0.66rem;
+    font-size: var(--text-caption);
   }
   .neighbor-banner {
     flex-direction: column;
@@ -1594,11 +1585,11 @@ h3 {
     border-radius: 23px;
   }
   .neighbor-banner h2 {
-    font-size: 1.75rem;
+    font-size: var(--text-section);
   }
   .neighbor-banner > .button {
     margin-left: 0;
-    font-size: 0.88rem;
+    font-size: var(--text-small);
   }
   .home-help {
     gap: 18px 22px;
@@ -1609,22 +1600,22 @@ h3 {
   }
   .home-help > p {
     text-align: left;
-    font-size: 0.61rem;
+    font-size: var(--text-caption);
   }
   .home-help > a > strong {
-    font-size: 0.88rem;
+    font-size: var(--text-small);
   }
   .home-correction {
-    font-size: 0.68rem;
+    font-size: var(--text-caption);
   }
   .page-intro {
     padding-block: 25px;
   }
   .page-intro h1 {
-    font-size: 2.6rem;
+    font-size: var(--text-page);
   }
   .page-intro .lead {
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
   .service-card {
     border-radius: 19px;
@@ -1633,13 +1624,13 @@ h3 {
     gap: 30px;
   }
   .footer-grid h2 {
-    font-size: 0.87rem;
+    font-size: var(--text-small);
   }
   .footer-grid > div:not(:first-child) > a {
-    font-size: 0.8rem;
+    font-size: var(--text-small);
   }
   .footer-bottom {
-    font-size: 0.66rem;
+    font-size: var(--text-caption);
   }
 }
 @media (prefers-reduced-motion: reduce) {

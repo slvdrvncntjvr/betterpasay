@@ -323,9 +323,9 @@ const collections = [
   }
   .document-library :global(h1),
   .document-library :global(h2) {
-    font-family: var(--serif);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
   }
   .library-body {
     padding-bottom: 80px;
@@ -343,13 +343,13 @@ const collections = [
     margin-bottom: 10px;
   }
   .library-overview h2 {
-    font-size: 1.6rem;
+    font-size: var(--text-subheading);
     margin-bottom: 12px;
   }
   .library-overview p:last-child {
     color: #6d6266;
     margin: 0;
-    font-size: 0.92rem;
+    font-size: var(--text-small);
   }
   .charter-feature {
     display: flex;
@@ -369,11 +369,11 @@ const collections = [
     flex: 1;
   }
   .charter-feature strong {
-    font-size: 1.08rem;
+    font-size: var(--text-base);
     display: block;
   }
   .charter-feature small {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     display: block;
     margin-top: 6px;
@@ -384,8 +384,8 @@ const collections = [
   .search-label {
     display: block;
     margin-bottom: 10px;
-    font-weight: 700;
-    font-size: 0.875rem;
+    font-weight: var(--weight-strong);
+    font-size: var(--text-small);
   }
   .document-search {
     display: flex;
@@ -408,7 +408,7 @@ const collections = [
     padding: 19px 0;
     color: #290d17;
     outline: 0;
-    font-size: 1rem;
+    font-size: var(--text-base);
   }
   .document-search input::placeholder {
     color: #806e76;
@@ -418,7 +418,7 @@ const collections = [
     border-radius: 4px;
     padding: 2px 8px;
     color: #6d6266;
-    font: 0.7rem var(--sans);
+    font-size: var(--text-caption);
   }
   .collection-filters {
     display: flex;
@@ -436,8 +436,8 @@ const collections = [
     border-radius: 3px;
     background: #fff;
     color: #704455;
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
   }
   .collection-filters button[aria-pressed='true'] {
     color: #fff;
@@ -445,7 +445,7 @@ const collections = [
     border-color: #43172a;
   }
   .collection-filters button span {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     background: #f6eef1;
     color: #704455;
     padding: 1px 6px;
@@ -461,15 +461,15 @@ const collections = [
     gap: 20px;
     border-top: 1px solid #eadde3;
     padding: 20px 0;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .library-results-bar p {
     margin: 0;
-    font-weight: 600;
+    font-weight: var(--weight-medium);
   }
   .library-results-bar > span {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .document-grid {
     display: grid;
@@ -504,41 +504,41 @@ const collections = [
     color: #5f293c;
   }
   .file-label {
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    letter-spacing: var(--tracking-label);
     padding: 4px 9px;
     border: 1px solid #eadde3;
     border-radius: 3px;
   }
   .document-collection {
     color: #6d6266;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: var(--tracking-label);
     margin-bottom: 8px;
   }
   .document-card h3 {
-    font-size: 1.15rem;
-    line-height: 1.3;
-    letter-spacing: -0.025em;
+    font-size: var(--text-card-title);
+    line-height: var(--leading-heading);
+    letter-spacing: var(--tracking-heading);
     margin-bottom: 13px;
   }
   .document-description {
     color: #6d6266;
-    font-size: 0.875rem;
-    line-height: 1.7;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     margin-bottom: 17px;
   }
   .document-kind {
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
     color: #5f293c;
     margin-bottom: 8px;
   }
   .document-office {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .document-card:target {
@@ -551,7 +551,7 @@ const collections = [
     flex-direction: column;
     gap: 2px;
     color: #6d6266;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     margin-top: auto;
     padding-top: 6px;
   }
@@ -562,18 +562,18 @@ const collections = [
     margin: 16px 0 12px;
   }
   .document-dates dt {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     text-transform: uppercase;
     color: #6d6266;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-label);
   }
   .document-dates dd {
     margin: 2px 0 0;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #704455;
   }
   .document-review {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-bottom: 19px;
   }
@@ -597,8 +597,8 @@ const collections = [
     justify-content: space-between;
     gap: 10px;
     text-decoration: none;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
   }
   .source-action {
     color: #5f293c;
@@ -630,7 +630,7 @@ const collections = [
     color: #fff;
   }
   .library-empty a {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .library-note {
     display: flex;
@@ -642,11 +642,11 @@ const collections = [
     border-radius: 3px;
   }
   .library-note h2 {
-    font-size: 1.15rem;
+    font-size: var(--text-card-title);
     margin-bottom: 10px;
   }
   .library-note p {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-bottom: 12px;
   }
@@ -654,8 +654,8 @@ const collections = [
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
   }
   @media (max-width: 1000px) {
     .document-grid {

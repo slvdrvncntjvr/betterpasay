@@ -210,8 +210,8 @@ const relatedDocuments = documents.filter(
   }
   .service-detail :global(h1),
   .service-detail :global(h2) {
-    font-family: var(--sans);
-    font-weight: 700;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
   }
   .guide-body {
     padding-bottom: 72px;
@@ -222,10 +222,10 @@ const relatedDocuments = documents.filter(
     gap: 20px;
     padding: 22px 0;
     border-top: 1px solid #eadde3;
-    font-size: 0.85rem;
+    font-size: var(--text-small);
   }
   .guide-toolbar a {
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
   .guide-toolbar span {
     color: #6d6266;
@@ -252,21 +252,21 @@ const relatedDocuments = documents.filter(
     margin-bottom: 8px;
   }
   .office-card h2 {
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-    line-height: 1.4;
+    font-size: var(--text-card-title);
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-heading);
     margin-bottom: 10px;
   }
   .office-card p:last-child {
     margin-bottom: 0;
-    font-size: 0.92rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .edition-note {
     display: flex;
     gap: 12px;
     padding: 18px 0 0;
-    font-size: 0.84rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .edition-note :global(svg) {
@@ -281,9 +281,9 @@ const relatedDocuments = documents.filter(
     margin-bottom: 10px;
   }
   .guide-section h2 {
-    font-size: 1.7rem;
+    font-size: var(--text-subheading);
     margin-bottom: 25px;
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-heading);
   }
   .requirement-list {
     padding: 0;
@@ -323,8 +323,8 @@ const relatedDocuments = documents.filter(
     background: #faecf1;
     color: #5f293c;
     border-radius: 50%;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-strong);
   }
   .planning-grid {
     display: grid;
@@ -332,13 +332,13 @@ const relatedDocuments = documents.filter(
     gap: 22px;
   }
   .planning-grid h3 {
-    font-size: 0.95rem;
-    letter-spacing: 0;
+    font-size: var(--text-small);
+    letter-spacing: var(--tracking-heading);
   }
   .planning-grid p,
   .unknown {
     color: #6d6266;
-    font-size: 0.94rem;
+    font-size: var(--text-small);
   }
   .official-card {
     position: sticky;
@@ -350,11 +350,11 @@ const relatedDocuments = documents.filter(
     border-top: 5px solid #f3adc9;
   }
   .official-card h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
     margin-bottom: 14px;
   }
   .official-card p {
-    font-size: 0.92rem;
+    font-size: var(--text-small);
   }
   .official-card .eyebrow {
     color: #f3adc9;
@@ -369,18 +369,18 @@ const relatedDocuments = documents.filter(
     color: #43172a;
     text-decoration: none;
     border-radius: 7px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    line-height: 1.45;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
+    line-height: var(--leading-label);
   }
   .source-format {
     color: #f4dbe6;
     margin: 12px 0 24px;
-    font-size: 0.75rem !important;
+    font-size: var(--text-caption) !important;
   }
   .official-card > .small {
     color: #f7e1eb;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .official-card dl {
     margin: 0;
@@ -388,16 +388,16 @@ const relatedDocuments = documents.filter(
     padding-top: 20px;
   }
   .official-card dt {
-    font-size: 0.72rem;
-    font-weight: 700;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-strong);
     color: #f4dbe6;
     margin-bottom: 3px;
   }
   .official-card dd {
     color: #f7e1eb;
     margin: 0 0 18px;
-    font-size: 0.82rem;
-    line-height: 1.65;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
   }
   .official-card a:hover {
     color: #f3adc9;
@@ -410,14 +410,14 @@ const relatedDocuments = documents.filter(
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 0.82rem;
+    font-size: var(--text-small);
     border-top: 1px solid #80566a;
     padding-top: 20px;
   }
   .correction-link {
     display: block;
     margin-top: 14px;
-    font-size: 0.76rem;
+    font-size: var(--text-caption);
     color: #f4dbe6;
   }
   .application-help {
@@ -431,7 +431,7 @@ const relatedDocuments = documents.filter(
   }
   .application-help p {
     margin: 0;
-    font-size: 0.9rem;
+    font-size: var(--text-small);
   }
   .application-help :global(svg) {
     margin-top: 3px;

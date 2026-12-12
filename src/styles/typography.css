@@ -1,0 +1,65 @@
+/* Shared typography for every page, card and form control. */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/nunito-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --font-body: 'Nunito', 'Segoe UI', sans-serif;
+  --font-heading: var(--font-body);
+  --text-caption: 0.75rem;
+  --text-small: 0.875rem;
+  --text-base: 1rem;
+  --text-lead: 1.125rem;
+  --text-card-title: clamp(1.125rem, 2vw, 1.25rem);
+  --text-subheading: 1.5rem;
+  --text-section: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-page: clamp(2.25rem, 4.5vw, 3.5rem);
+  --text-display: clamp(2.75rem, 5.2vw, 4.5rem);
+  --text-brand: 1.5rem;
+  --text-stat: 2.25rem;
+  --text-emergency: 3.5rem;
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-strong: 700;
+  --weight-heading: 800;
+  --weight-display: 900;
+  --leading-body: 1.7;
+  --leading-label: 1.5;
+  --leading-heading: 1.2;
+  --leading-display: 1.1;
+  --tracking-heading: -0.035em;
+  --tracking-label: 0.08em;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+}
+
+button,
+input,
+select,
+textarea,
+option,
+kbd {
+  font: inherit;
+}
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-size: var(--text-card-title);
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+strong,
+b {
+  font-weight: var(--weight-strong);
+}

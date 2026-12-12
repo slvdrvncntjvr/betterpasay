@@ -219,7 +219,7 @@ const sourceKeys = [
   .review,
   .source-line,
   .directory-note {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .page-links {
@@ -227,7 +227,7 @@ const sourceKeys = [
     flex-wrap: wrap;
     gap: 14px 28px;
     padding: 12px 0 25px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .content-section {
     padding: 35px 0 50px;
@@ -236,16 +236,16 @@ const sourceKeys = [
   .content-section h2,
   .help-box h2,
   .sources h2 {
-    font-family: var(--serif);
-    font-weight: 500;
-    letter-spacing: -0.015em;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
   }
   .eyebrow {
     color: #6d6266;
   }
   .section-description {
-    font-size: 0.9rem;
-    line-height: 1.75;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
     max-width: 800px;
     color: #6d6266;
   }
@@ -274,16 +274,16 @@ const sourceKeys = [
     margin-bottom: 28px;
   }
   .leader-grid h3 {
-    font-size: 1.4rem;
-    line-height: 1.3;
+    font-size: var(--text-subheading);
+    line-height: var(--leading-heading);
   }
   .leader-grid article > p:not(.eyebrow) {
     color: #6d6266;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .leader-grid dl {
     width: 100%;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     margin-block: auto 24px;
     padding-top: 10px;
   }
@@ -296,10 +296,10 @@ const sourceKeys = [
   }
   .leader-grid dd {
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
   .leader-grid .text-link {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .directory-note {
     margin-top: 20px;
@@ -326,8 +326,8 @@ const sourceKeys = [
   }
   .council-grid li {
     padding: 8px 0;
-    font-size: 0.875rem;
-    line-height: 1.6;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
   }
   .table-scroll {
     overflow-x: auto;
@@ -345,7 +345,7 @@ const sourceKeys = [
     text-align: left;
     padding: 16px 22px;
     background: #faecf1;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   thead {
     background: #290d17;
@@ -355,18 +355,18 @@ const sourceKeys = [
   td {
     padding: 18px 22px;
     border-bottom: 1px solid #eadde3;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   tbody th {
-    font-weight: 400;
+    font-weight: var(--weight-regular);
   }
   tbody th strong {
     display: block;
-    font-weight: 650;
+    font-weight: var(--weight-medium);
   }
   tbody th span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin-top: 4px;
   }
@@ -395,11 +395,11 @@ const sourceKeys = [
   }
   .directory-links strong {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
   }
   .directory-links small {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .help-box {
@@ -413,10 +413,10 @@ const sourceKeys = [
     margin-bottom: 45px;
   }
   .help-box h2 {
-    font-size: 1.7rem;
+    font-size: var(--text-subheading);
   }
   .help-box p {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     max-width: 660px;
     margin: 0;
   }
@@ -426,11 +426,11 @@ const sourceKeys = [
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .sources h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
     color: #290d17;
   }
   .sources ul {
@@ -441,7 +441,7 @@ const sourceKeys = [
   }
   .sources a span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     overflow-wrap: anywhere;
   }
   @media (max-width: 850px) {
@@ -455,7 +455,7 @@ const sourceKeys = [
       margin-top: 20px;
     }
     .leader-grid h3 {
-      font-size: 1.5rem;
+      font-size: var(--text-subheading);
     }
     .council-grid {
       grid-template-columns: 1fr 1fr;

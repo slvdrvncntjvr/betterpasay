@@ -261,7 +261,7 @@ const sourceKeys = [
   }
   .review,
   .range-note {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .overview {
@@ -274,16 +274,16 @@ const sourceKeys = [
   .barangay-content > section > h2,
   .barangay-story h2,
   .sources h2 {
-    font-family: var(--sans);
-    font-weight: 750;
-    letter-spacing: -0.04em;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    letter-spacing: var(--tracking-heading);
   }
   .overview h2 {
-    font-size: 2.1rem;
+    font-size: var(--text-section);
   }
   .overview p:not(.eyebrow),
   .overview aside p {
-    font-size: 0.88rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .eyebrow {
@@ -297,12 +297,12 @@ const sourceKeys = [
     background: #fff;
   }
   .overview aside h3 {
-    font-size: 1.15rem;
+    font-size: var(--text-card-title);
   }
   #directory-title {
-    font-family: var(--sans);
-    font-weight: 750;
-    font-size: 2.2rem;
+    font-family: var(--font-heading);
+    font-weight: var(--weight-heading);
+    font-size: var(--text-section);
   }
   .search-panel {
     background: #faecf1;
@@ -313,8 +313,8 @@ const sourceKeys = [
   }
   .search-panel label {
     display: block;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-small);
+    font-weight: var(--weight-strong);
     margin-bottom: 10px;
   }
   .search-row {
@@ -333,7 +333,7 @@ const sourceKeys = [
     min-width: 0;
     flex: 1;
     padding: 11px 0;
-    font-size: 0.88rem;
+    font-size: var(--text-base);
   }
   .search-row button {
     border: 0;
@@ -344,12 +344,12 @@ const sourceKeys = [
     min-height: 44px;
   }
   .search-panel p {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
     margin: 10px 0 0;
   }
   .search-panel #result-count {
-    font-weight: 700;
+    font-weight: var(--weight-strong);
     color: #290d17;
   }
   .range-nav {
@@ -364,15 +364,15 @@ const sourceKeys = [
     background: #fff;
     padding: 9px 17px;
     min-height: 44px;
-    font-size: 0.875rem;
-    font-weight: 650;
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
   }
   .barangay-range {
     padding-top: 24px;
     scroll-margin-top: 30px;
   }
   .barangay-range > h3 {
-    font-size: 1.1rem;
+    font-size: var(--text-card-title);
     padding-bottom: 15px;
     border-bottom: 2px solid #cf3f73;
   }
@@ -391,8 +391,8 @@ const sourceKeys = [
   .barangay-card summary {
     padding: 17px 16px;
     cursor: pointer;
-    font-weight: 650;
-    font-size: 0.875rem;
+    font-weight: var(--weight-medium);
+    font-size: var(--text-small);
   }
   .barangay-card summary > span:first-child {
     margin-left: 3px;
@@ -400,13 +400,13 @@ const sourceKeys = [
   .population {
     display: block;
     padding-left: 18px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
-    font-weight: 400;
+    font-weight: var(--weight-regular);
     margin-top: 6px;
   }
   .census-year {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     display: block;
   }
   .barangay-card[open] {
@@ -418,14 +418,14 @@ const sourceKeys = [
     padding: 15px 18px;
   }
   .barangay-details dl {
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     margin: 0 0 17px;
   }
   .barangay-details dl > div {
     margin-bottom: 12px;
   }
   .barangay-details dt {
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
   .barangay-details dd {
     margin: 3px 0 0;
@@ -434,7 +434,7 @@ const sourceKeys = [
   }
   .barangay-details > a {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     margin-top: 13px;
   }
   .empty-state {
@@ -449,20 +449,20 @@ const sourceKeys = [
     margin: 48px 0;
   }
   .barangay-story h2 {
-    font-size: 1.8rem;
+    font-size: var(--text-section);
   }
   .barangay-story p {
-    font-size: 0.88rem;
+    font-size: var(--text-small);
     max-width: 900px;
   }
   .sources {
     border-top: 1px solid #eadde3;
     padding-top: 30px;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     color: #6d6266;
   }
   .sources h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-subheading);
     color: #290d17;
   }
   .sources ul {
@@ -473,7 +473,7 @@ const sourceKeys = [
   }
   .sources a span {
     display: block;
-    font-size: 0.875rem;
+    font-size: var(--text-small);
     overflow-wrap: anywhere;
   }
   @media (max-width: 850px) {
@@ -496,7 +496,7 @@ const sourceKeys = [
       gap: 8px;
     }
     .search-row input {
-      font-size: 0.875rem;
+      font-size: var(--text-base);
     }
     .search-row button {
       padding: 10px;
